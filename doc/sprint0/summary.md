@@ -21,4 +21,4 @@
 
 * Personalization: Allow users the freedom to make their notes their own - the app will provide different colour settings to allow users to make their notes visually unique, and it will provide the option to give notes tags, in order to group them as the user sees fit.
 
-* Organization: Allow users to 
+* Organization: Allow users to separate their notes under different folders and tags, making them visually distinct and easy to access. 
