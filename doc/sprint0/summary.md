@@ -7,7 +7,7 @@
 
 * David Rodriguez - A 42 year old senior event manager at a hotel in the city. David is a perfectionist who takes pride in his work; one tiny mistake or forgotten piece of information could make all his event planning be futile.
 
-* Danika Nowak - A 28 year old freelance fashion designer, working in the city and keeping company with her cat. She expresses herself through her art, finding freedom through hrt artistic vision, though sometimes losing track of time in the process. 
+* Danika Nowak - A 28 year old freelance fashion designer, working in the city and keeping company with her cat. She expresses herself through her art, finding freedom through her artistic vision, though sometimes losing track of time in the process. 
 
 **Key Scenarios:**
 * It's exam season, and Emma needs to study for her five classes, while also making sure she remembers when her shifts at the library are. She needs an organized system to note down her tasks, and separate them depending on the topic. She also needs to jot down upcoming dates and deadlines, and be notified when they are approaching. 
