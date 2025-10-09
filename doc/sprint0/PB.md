@@ -20,4 +20,3 @@
 - As a user, I want to be able to set reminders and get notified about my due dates so that I don't forget important tasks.
 - As a user, I want to be able to archive or hide older notes so that my workspace remains uncluttered.
 - As a user, I want to be able to apply different note templates (to-do list, journal entry) so that I can start writing faster without having to format each time.
-- As a user, I want to be able to insert images into my notes so that I am able to visually support my ideas or incorporate reference diagrams.
