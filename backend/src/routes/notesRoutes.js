@@ -6,5 +6,4 @@ const router = express.Router();
 router.get("/", getAllNotes);
 router.post("/", createNote);
 
-
 export default router;

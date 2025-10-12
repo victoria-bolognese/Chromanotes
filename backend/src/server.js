@@ -1,13 +1,15 @@
 import express from "express";
-import notesRoutes from "./routes/notesRoutes.js";
-import dotenv from "dotenv";
-import { connectDB } from "./config/db.js";
 import cors from "cors";
+import dotenv from "dotenv";
+
+import notesRoutes from "./routes/notesRoutes.js";
+import { connectDB } from "./config/db.js";
 
 dotenv.config();
 
 const app = express();
 
+// middleware
 app.use(express.json());
 app.use(
   cors({
@@ -16,9 +18,11 @@ app.use(
     credentials: true,
   })
 );
-connectDB();
 
 app.use("/api/notes", notesRoutes);
+
+// connect to database
+connectDB();
 
 app.listen(5001, () => {
   console.log("Server is running on port 5001");
