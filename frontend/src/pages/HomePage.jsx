@@ -1,35 +1,110 @@
 import React, {useState} from "react";
-import api from "axios";
+import api from "../lib/axios";
 
 function HomePage() {
-
-    const handleButtonClick = async ({ title, content }) => {
+    const [displayAddNoteForm, setDisplayAddNoteForm] = useState(false);
+    const [displayEditNoteForm, setDisplayEditNoteForm] = useState(false);
+    // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
+    const handleAddNoteFormSubmit = async ({ title, content }) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
         }
 
         try{
-            const note = await api.post("http://localhost:5001/api/notes", {title, content});
+            const note = await api.post("/notes", {title, content});
             console.log("Note added successfully, ", note);
+            setDisplayAddNoteForm(false);
         } catch (error) {
             console.error("Error adding note:", error);
         }
     };
 
+    // When the Edit Note form is submitted, make a PUT request to edit the note and hide the NoteForm component
+    const handleEditNoteFormSubmit = async ({ title, content, noteId}) => {
+        if(!title || !content) {
+            alert("Please fill in both title and content");
+            return;
+        }
+
+        try {
+            const note = await api.put(`/notes/${noteId}`, { title, content });
+            console.log("Note edited successfully, ", note);
+            setDisplayEditNoteForm(false);
+        } catch (error) {
+            console.error("Error editing note:", error);
+        }
+    };
+
+    // When the Add Note button is clicked, show the NoteForm component
+    const handleAddNoteButtonClick = () => {
+        console.log("Add Note button clicked");
+        setDisplayAddNoteForm(true);
+        setDisplayEditNoteForm(false);
+    };
+
+    // When the Add Note form is open and the back button is clicked, hide the NoteForm component
+    const handleAddNoteBackButton = () => {
+        console.log("Back button clicked");
+        setDisplayAddNoteForm(false);
+        setDisplayEditNoteForm(false);
+    };
+
+    // When the Edit Note button is clicked, show the NoteForm component
+    const handleEditNoteButtonClick = () => {
+        console.log("Edit Note button clicked");
+        setDisplayEditNoteForm(true);
+        setDisplayAddNoteForm(false);
+    };
+
+    // When the Edit Note form is open and the back button is clicked, hide the NoteForm component
+    const handleEditNoteBackButton = () => {
+        console.log("Back button clicked");
+        setDisplayEditNoteForm(false);
+    };
+
     return (
-        <div className="h-screen flex items-center">
-            <div className="md:w-106 mx-auto">
-                <NoteForm onSubmit={handleButtonClick} />
-            </div>
+        <div>
+            <Header onAddNote={handleAddNoteButtonClick} />
+            {!displayAddNoteForm && !displayEditNoteForm &&
+                <div>
+
+                Notes will be displayed here.
+
+                </div>
+            }
+
+
+
+            {/* If displayAddNoteForm is true, show the NoteForm component */}
+            {displayAddNoteForm && 
+                <NoteForm onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} handleBackButton={handleAddNoteBackButton} />
+            }
         </div>
     );
 };
 
-// Must provide onSubmit prop from wherever this form is used. The form doesn't make any API calls itself.
-function NoteForm({ onSubmit }) {
-    const [title, setTitle] = useState("");
-    const [content, setContent] = useState("");
+// Header component with title and Add Note button. Goes at the top of the page.
+function Header({ onAddNote }) {
+    return (
+        <header className="flex justify-between bg-gray-200">
+            <h1 className="">My Notes App</h1>
+            <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={onAddNote}> Add Note </button>
+        </header>
+    );
+}
+
+// Must provide onSubmit prop from wherever this form is used. The form doesn't make any API calls itself. onSubmit is 
+// whatever function you want to run when the form is submitted. 
+
+// noteTitle and noteContent are optional. If provided, they will be the initial value of the title and content input fields (say when editing a note)
+function NoteForm({ onSubmit, noteTitle, noteContent, handleBackButton}) {
+    const [title, setTitle] = useState(
+        noteTitle === null ? "" : noteTitle
+    );
+    const [content, setContent] = useState(
+        noteContent === null ? "" : noteContent
+    );
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -37,12 +112,15 @@ function NoteForm({ onSubmit }) {
     };
 
     return (
-        <div className="bg-blue-200 active:none"> 
-            <form className="grid" onSubmit={handleSubmit}>
-                <input className="outline-none" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} />
-                <textarea className="outline-none" id="note-content" style={{ rows: 5, cols: 20 }} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)}></textarea>
-                <button className="bg-blue-400 mx-auto md:w-30 border-2 rounded-full"  type="submit">Add Note</button>
-            </form>
+        <div className="min-h-[90vh] flex items-center">
+            <div className="md:w-106 mx-auto bg-blue-200 active:none">
+                    <form className="grid" onSubmit={handleSubmit}>
+                        <input className="outline-none" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} />
+                        <textarea className="outline-none" id="note-content" style={{ rows: 5, cols: 20 }} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)}></textarea>
+                        <button className="bg-blue-400 mx-auto md:w-30 border-2 rounded-full"  type="submit">Add Note</button>
+                    </form>
+                    <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={handleBackButton} > Back </button>
+            </div>
         </div>
     );
 }
