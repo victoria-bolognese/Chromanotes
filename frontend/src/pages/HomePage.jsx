@@ -88,7 +88,7 @@ function HomePage() {
 function Header({ onAddNote }) {
     return (
         <header className="flex justify-between bg-gray-200">
-            <h1 className="">My Notes App</h1>
+            <h1 className="">ChromaNotes</h1>
             <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={onAddNote}> Add Note </button>
         </header>
     );
