@@ -27,7 +27,7 @@ export async function deleteNote(req, res) {
   try {
     const { id } = req.params;
 
-    if (!mongoose.Types.ObjectId.IsValid(id)) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ message: "Invalid note ID" });
     }
 
