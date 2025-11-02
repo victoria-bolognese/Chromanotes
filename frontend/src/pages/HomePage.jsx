@@ -1,5 +1,6 @@
 import React, {useState} from "react";
 import api from "../lib/axios";
+import NotesList from "../components/NotesList";
 
 function HomePage() {
     const [displayAddNoteForm, setDisplayAddNoteForm] = useState(false);
@@ -69,7 +70,7 @@ function HomePage() {
             {!displayAddNoteForm && !displayEditNoteForm &&
                 <div>
 
-                Notes will be displayed here.
+                <NotesList />
 
                 </div>
             }
