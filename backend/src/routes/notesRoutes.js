@@ -9,6 +9,5 @@ const router = express.Router();
 
 router.get("/", getAllNotes);
 router.post("/", createNote);
-router.delete("/:id", deleteNote);
 
 export default router;
