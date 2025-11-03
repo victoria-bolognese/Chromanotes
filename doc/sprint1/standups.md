@@ -10,7 +10,7 @@ Blockers: None
 Worked on: persona.pdf and contributed to PB.md  
 Commit to next: UI for displaying all notes and deleting notes  
 ETA: 1 day  
-Blockers: No blockers  
+Blockers: None  
 
 [Date] - Sprint 1 Standup #3  
 Worked on:  
