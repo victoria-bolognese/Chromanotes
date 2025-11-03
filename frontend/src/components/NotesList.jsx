@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { TrashIcon } from "@heroicons/react/24/solid";
 
 //Show all notes
-export default function NotesList(){
+export default function NotesList({handleEdit}){
     const [notes, setNotes] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -69,10 +69,17 @@ export default function NotesList(){
                             <h3 className="card-title text-base">{note.title}</h3>
                             <p className="text-sm whitespace-pre-wrap">{note.content}</p>
 
-                            <div className="flex justify-end mt-4"> 
+                            <div className="flex justify-end mt-4">
+                                <button
+                                    className="btn btn-primary btn-sm mr-2"
+                                    onClick={() => handleEdit && handleEdit(note)}
+                                >
+                                    Edit
+                                </button>
                                 <button className="btn btn-error btn-sm" onClick={() => handleDelete(id)}>
                                     <TrashIcon className="w-5 h-5 text-red-600" />
                                 </button>
+
                             </div>
                         </div>
                     </div>

@@ -3,7 +3,7 @@ import {
   getAllNotes,
   createNote,
   deleteNote,
-  updateNote
+  updateNote,
 } from "../controllers/notesController.js";
 
 const router = express.Router();

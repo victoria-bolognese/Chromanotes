@@ -1,12 +1,15 @@
 import React, {useState} from "react";
 import api from "../lib/axios";
 import NotesList from "../components/NotesList";
+import Note from "../../../backend/src/models/Note";
 
 function HomePage() {
     const [displayAddNoteForm, setDisplayAddNoteForm] = useState(false);
     const [displayEditNoteForm, setDisplayEditNoteForm] = useState(false);
+    const [noteToEdit, setNoteToEdit] = useState(null);
+
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
-    const handleAddNoteFormSubmit = async ({ title, content }) => {
+    const handleAddNoteFormSubmit = async ({title, content }) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
@@ -21,15 +24,16 @@ function HomePage() {
         }
     };
 
+    
     // When the Edit Note form is submitted, make a PUT request to edit the note and hide the NoteForm component
-    const handleEditNoteFormSubmit = async ({ title, content, noteId}) => {
+    const handleEditNoteFormSubmit = async ({title, content}) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
         }
 
         try {
-            const note = await api.put(`/notes/${noteId}`, { title, content });
+            const note = await api.put(`/notes/${noteToEdit._id}`, {title, content});
             console.log("Note edited successfully, ", note);
             setDisplayEditNoteForm(false);
         } catch (error) {
@@ -52,10 +56,12 @@ function HomePage() {
     };
 
     // When the Edit Note button is clicked, show the NoteForm component
-    const handleEditNoteButtonClick = () => {
+    const handleEditNoteButtonClick = (note) => {
         console.log("Edit Note button clicked");
         setDisplayEditNoteForm(true);
         setDisplayAddNoteForm(false);
+
+        setNoteToEdit(note);
     };
 
     // When the Edit Note form is open and the back button is clicked, hide the NoteForm component
@@ -70,17 +76,23 @@ function HomePage() {
             {!displayAddNoteForm && !displayEditNoteForm &&
                 <div>
 
-                <NotesList />
+                <NotesList handleEdit={handleEditNoteButtonClick} />
 
                 </div>
+            }
+
+            {!displayAddNoteForm && displayEditNoteForm &&
+                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} handleBackButton={handleEditNoteBackButton} />
             }
 
 
 
             {/* If displayAddNoteForm is true, show the NoteForm component */}
             {displayAddNoteForm && 
-                <NoteForm onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} handleBackButton={handleAddNoteBackButton} />
+                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} handleBackButton={handleAddNoteBackButton} />
             }
+
+            
         </div>
     );
 };
@@ -99,7 +111,7 @@ function Header({ onAddNote }) {
 // whatever function you want to run when the form is submitted. 
 
 // noteTitle and noteContent are optional. If provided, they will be the initial value of the title and content input fields (say when editing a note)
-function NoteForm({ onSubmit, noteTitle, noteContent, handleBackButton}) {
+function NoteForm({purpose, onSubmit, noteTitle, noteContent, handleBackButton}) {
     const [title, setTitle] = useState(
         noteTitle === null ? "" : noteTitle
     );
@@ -109,7 +121,7 @@ function NoteForm({ onSubmit, noteTitle, noteContent, handleBackButton}) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        onSubmit({ title, content });
+        onSubmit({title, content });
     };
 
     return (
@@ -118,7 +130,7 @@ function NoteForm({ onSubmit, noteTitle, noteContent, handleBackButton}) {
                     <form className="grid" onSubmit={handleSubmit}>
                         <input className="outline-none" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} />
                         <textarea className="outline-none" id="note-content" style={{ rows: 5, cols: 20 }} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)}></textarea>
-                        <button className="bg-blue-400 mx-auto md:w-30 border-2 rounded-full"  type="submit">Add Note</button>
+                        <button className="bg-blue-400 mx-auto md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
                     </form>
                     <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={handleBackButton} > Back </button>
             </div>
