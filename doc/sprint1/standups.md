@@ -1,6 +1,6 @@
 # Standups
 [2025-10-28] - Sprint 1 Standup #1  
-Worked on: competition.md and README.md  
+Worked on: userexperience.md and contributed to PB.md   
 Commit to next: Implemented the backend feature for editing user notes.  
 ETA: 1 day  
 Blockers: None  
