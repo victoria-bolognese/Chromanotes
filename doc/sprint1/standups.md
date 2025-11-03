@@ -7,7 +7,7 @@ Blockers: None
 
 [2025-10-30] - Sprint 1 Standup #2  
 Worked on: persona.pdf and contributed to PB.md  
-Commit to next: Develop the backend for allowing a user to delete their notes  
+Commit to next: Develop the frontend for displaying all notes and deleting user notes.  
 ETA: 1 day  
 Blockers: None  
 
