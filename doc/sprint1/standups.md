@@ -17,8 +17,8 @@ Commit to next: Develop the backend for allowing a user to delete their notes
 ETA: 2 days  
 Blockers: None  
 
-[Date] - Sprint 1 Standup #4  
-Worked on:  
-Commit to next:  
-ETA:  
-Blockers:  
+[2025-10-26] - Sprint 1 Standup #4  
+Worked on:  summary.md and done.md
+Commit to next:  Develop the frontend for adding and editing notes
+ETA:  4 days
+Blockers:  None
