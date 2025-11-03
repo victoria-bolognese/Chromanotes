@@ -15,8 +15,10 @@ Start:
 - More code review prior to merging earlier on in the sprint
 
 Stop:
+- Not documenting our code ahead of time
 
 Best Experience:
-- Each individual having a clear idea on what task they're assigned
+- Each individual having a clear idea on what user stories they're assigned to program
 
 Worst Experience:
+- Difficulty managing time effectively across the sprint alongside other courses, which occasionally led to rushed coordination near the deadline.
