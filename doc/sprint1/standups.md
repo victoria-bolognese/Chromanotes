@@ -3,7 +3,7 @@
 [2025-10-28] - Sprint 1 Standup #1  
 Worked on:  userexperience.md and contributed to PB.md  
 Commit to next:  Implemented the backend functionality that allows a user to edit and update their existing notes.
-ETA: 1 day 
+ ETA: 1 day 
 Blockers:  None
 
 [2025-10-30] - Sprint 1 Standup #2 
