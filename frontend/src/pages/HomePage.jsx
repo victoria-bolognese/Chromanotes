@@ -2,10 +2,15 @@ import React, {useState} from "react";
 import api from "../lib/axios";
 import NotesList from "../components/NotesList";
 import Note from "../../../backend/src/models/Note";
+import { set } from "mongoose";
 
 function HomePage() {
+
+    // States to control whether to show the NoteForm component for adding or editing a note
     const [displayAddNoteForm, setDisplayAddNoteForm] = useState(false);
     const [displayEditNoteForm, setDisplayEditNoteForm] = useState(false);
+
+    // State to hold the current note being edited, null if no note is being edited
     const [noteToEdit, setNoteToEdit] = useState(null);
 
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
@@ -36,6 +41,7 @@ function HomePage() {
             const note = await api.put(`/notes/${noteToEdit._id}`, {title, content});
             console.log("Note edited successfully, ", note);
             setDisplayEditNoteForm(false);
+            setNoteToEdit(null);
         } catch (error) {
             console.error("Error editing note:", error);
         }
@@ -48,13 +54,6 @@ function HomePage() {
         setDisplayEditNoteForm(false);
     };
 
-    // When the Add Note form is open and the back button is clicked, hide the NoteForm component
-    const handleAddNoteBackButton = () => {
-        console.log("Back button clicked");
-        setDisplayAddNoteForm(false);
-        setDisplayEditNoteForm(false);
-    };
-
     // When the Edit Note button is clicked, show the NoteForm component
     const handleEditNoteButtonClick = (note) => {
         console.log("Edit Note button clicked");
@@ -64,11 +63,14 @@ function HomePage() {
         setNoteToEdit(note);
     };
 
-    // When the Edit Note form is open and the back button is clicked, hide the NoteForm component
-    const handleEditNoteBackButton = () => {
+    // When a NoteForm is open and the back button is clicked, hide the NoteForm component
+    const handleNoteFormBackButton = () => {
         console.log("Back button clicked");
+        setDisplayAddNoteForm(false);
         setDisplayEditNoteForm(false);
     };
+
+
 
     return (
         <div>
@@ -82,14 +84,14 @@ function HomePage() {
             }
 
             {!displayAddNoteForm && displayEditNoteForm &&
-                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} handleBackButton={handleEditNoteBackButton} />
+                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} handleBackButton={handleNoteFormBackButton} />
             }
 
 
 
             {/* If displayAddNoteForm is true, show the NoteForm component */}
             {displayAddNoteForm && 
-                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} handleBackButton={handleAddNoteBackButton} />
+                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} handleBackButton={handleNoteFormBackButton} />
             }
 
             
