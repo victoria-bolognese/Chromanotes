@@ -1,7 +1,7 @@
 ## Sprint Goal:
 Implement the ability to create, edit, and delete notes.
 
-## Team Capacity:
+## Team Capacity: 20 hours
 
 ## Sprint 1 User Stories:  
 US01. As a user, I want to create notes so that I can make a list.  
@@ -16,3 +16,4 @@ US04. As a user, I want to be able to view my notes on the homepage
 4. Develop the backend for allowing a user to delete their notes - Ravneet
 5. Develop the user interface for deleting a note - Victoria
 6. Develop the user interface for a homepage - Victoria
+
