@@ -22,6 +22,38 @@ We believe that productivity tools should adapt to the user — not the other wa
 
 ---
 
+## 🧠 Sprint 1 Summary
+
+This Sprint focused on setting up the backend and frontend foundation for note management.
+
+### ✅ Implemented Features
+
+Backend:  
+Fully functional Express server with MongoDB integration via Mongoose  
+CRUD operations for notes (create, read, update, delete)  
+Organized route and controller structure  
+CORS enabled for frontend-backend communication  
+Environment variables managed with dotenv  
+
+Frontend:  
+Built using React (Vite)  
+Components for displaying, adding, editing, and deleting notes  
+Toast notifications for user feedback  
+Responsive layout using Tailwind CSS  
+Axios instance for backend API calls  
+Routing handled via react-router  
+
+## 🧩 Tech Stack  
+Layer	- Technology  
+Frontend - React (Vite)  
+Backend	- Node.js + Express  
+Database - MongoDB (Mongoose ODM)  
+Styling - Tailwind CSS  
+Notifications	- React Hot Toast  
+Routing -	React Router  
+Environment Management - dotenv  
+Cross-Origin Support - CORS middleware  
+
 ## 💻 Installation
 
 Follow these steps to run the ChromaNotes backend locally.
@@ -50,18 +82,46 @@ Create a .env file in the /backend directory with the following:
 MONGO_URI=mongodb+srv://<your-mongodb-uri>  
 PORT=5001
 
-### 5. Start the Server
+### 5. Start the Backend Server
 npm start
 
 The backend will now be running at http://localhost:5001.
 
-## 🧩 Tech Stack
+### 6. Run the Frontend  
+cd ../frontend  
+npm install  
+npm run dev  
 
-Frontend: React (Vite)  
-Backend: Node.js + Express  
-Database: MongoDB (Mongoose ODM)  
-Environment Management: dotenv  
-Cross-Origin Support: CORS middleware  
+Frontend runs at http://localhost:5173  
+
+## ⚙️ Backend Overview
+### Server (server.js)
+Sets up Express server  
+Connects to MongoDB  
+Handles routes under /api/notes  
+Enables JSON parsing and CORS  
+
+### Routes (notesRoutes.js)
+Defines endpoints:  
+Method - Endpoint	- Description  
+GET	- /api/notes - Fetch all notes  
+POST	- /api/notes	- Create a new note  
+PUT	- /api/notes/:id	- Update an existing note  
+DELETE	- /api/notes/:id	- Delete a note  
+
+### Controller (notesController.js)
+Implements CRUD logic using Mongoose. Handles errors and validation gracefully.  
+
+## 🖥️ Frontend Overview
+### Components
+NotesList.jsx — Displays all notes, handles deletions and error states  
+HomePage.jsx — Main container handling note creation and editing forms  
+NoteForm (inside HomePage) — Used for adding or editing notes  
+App.jsx & main.jsx — Root setup for routing and rendering  
+
+### API Integration
+All API requests handled through an Axios instance (/lib/axios.js)  
+Notes data dynamically rendered and updated without page refresh  
 
 ## 🤝 Contribution
 
