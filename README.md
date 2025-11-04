@@ -79,7 +79,7 @@ npm install
 
 Create a .env file in the /backend directory with the following:
 
-MONGO_URI=mongodb+srv://<your-mongodb-uri>  
+MONGO_URI=mongodb+srv://doraziog_db_user:U88rHbU6Z0aIWhY3@cluster0.9x7ieum.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
 PORT=5001
 
 ### 5. Start the Backend Server
