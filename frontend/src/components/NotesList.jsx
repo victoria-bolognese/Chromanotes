@@ -4,6 +4,9 @@ import { useState } from "react";
 import api from "../lib/axios";
 import toast from "react-hot-toast";
 import { TrashIcon } from "@heroicons/react/24/solid";
+import { RiPushpinFill } from "react-icons/ri";
+import { MdEdit } from "react-icons/md";
+import { RiUnpinFill } from "react-icons/ri";
 
 //Show all notes
 export default function NotesList({handleEdit}){
@@ -43,6 +46,13 @@ export default function NotesList({handleEdit}){
         }
     };
 
+    const handleUpdatePin = async (note) => {
+        var previousNotes = notes;
+        previousNotes = previousNotes.map((n) => n._id === note._id ? { ...n, pinned: !n.pinned } : n );
+        previousNotes = previousNotes.sort((a,b) => b.pinned - a.pinned);
+        setNotes(previousNotes);
+    }
+
     //Loading
     if (loading){
         return <div className="text-center py-10">Loading notes...</div>;
@@ -70,13 +80,13 @@ export default function NotesList({handleEdit}){
                             <p className="text-sm whitespace-pre-wrap">{note.content}</p>
 
                             <div className="flex justify-end mt-4">
-                                <button
-                                    className="btn btn-primary btn-sm mr-2"
-                                    onClick={() => handleEdit && handleEdit(note)}
-                                >
-                                    Edit
+                                <button className="cursor-pointer mr-2" onClick={() => handleUpdatePin(note)}>
+                                    {note.pinned ? <RiPushpinFill className="w-5 h-5 text-yellow-500" /> : <RiUnpinFill className="w-5 h-5 text-gray-400" />}
                                 </button>
-                                <button className="btn btn-error btn-sm" onClick={() => handleDelete(id)}>
+                                <button className="cursor-pointer mr-2" onClick={() => handleEdit && handleEdit(note)} >
+                                    <MdEdit className="w-5 h-5" />
+                                </button>
+                                <button  className="cursor-pointer mr-2" onClick={() => handleDelete(id)}>
                                     <TrashIcon className="w-5 h-5 text-red-600" />
                                 </button>
 

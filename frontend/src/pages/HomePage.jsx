@@ -2,7 +2,7 @@ import React, {useState} from "react";
 import api from "../lib/axios";
 import NotesList from "../components/NotesList";
 import Note from "../../../backend/src/models/Note";
-import { set } from "mongoose";
+
 
 function HomePage() {
 
