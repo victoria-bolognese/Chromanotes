@@ -50,6 +50,7 @@ export default function NotesList({handleEdit}){
         var previousNotes = notes;
         previousNotes = previousNotes.map((n) => n._id === note._id ? { ...n, pinned: !n.pinned } : n );
         previousNotes = previousNotes.sort((a,b) => b.pinned - a.pinned);
+        console.log(previousNotes);
         setNotes(previousNotes);
     }
 
@@ -69,7 +70,7 @@ export default function NotesList({handleEdit}){
 
     //Show all notes
     return (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 p-4">
+        <div className="ml-50 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 p-4">
             {notes.map((note) => {
                 const id= note._id || note.id;
 
@@ -89,7 +90,6 @@ export default function NotesList({handleEdit}){
                                 <button  className="cursor-pointer mr-2" onClick={() => handleDelete(id)}>
                                     <TrashIcon className="w-5 h-5 text-red-600" />
                                 </button>
-
                             </div>
                         </div>
                     </div>

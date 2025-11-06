@@ -3,6 +3,8 @@ import api from "../lib/axios";
 import NotesList from "../components/NotesList";
 import Note from "../../../backend/src/models/Note";
 
+import { RiPushpinFill } from "react-icons/ri";
+
 
 function HomePage() {
 
@@ -75,6 +77,7 @@ function HomePage() {
     return (
         <div>
             <Header onAddNote={handleAddNoteButtonClick} />
+            <Sidebar />
             {!displayAddNoteForm && !displayEditNoteForm &&
                 <div>
 
@@ -109,6 +112,13 @@ function Header({ onAddNote }) {
     );
 }
 
+function Sidebar() {
+    return (
+        <div className="bg-gray-100 p-4 w-50 fixed h-full">
+            <button className="flex items-center gap-2 px-3 py-1 bg-gray-100 hover:bg-gray-200 cursor-pointer rounded"> <RiPushpinFill className="w-5 h-5 text-yellow-500" /> Pinned </button>
+        </div>
+    )
+}
 // Must provide onSubmit prop from wherever this form is used. The form doesn't make any API calls itself. onSubmit is 
 // whatever function you want to run when the form is submitted. 
 
