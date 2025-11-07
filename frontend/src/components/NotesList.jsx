@@ -9,7 +9,7 @@ import { MdEdit } from "react-icons/md";
 import { RiUnpinFill } from "react-icons/ri";
 
 //Show all notes
-export default function NotesList({handleEdit}){
+export default function NotesList({showPinnedOnly, handleEdit}){
     const [notes, setNotes] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -28,6 +28,8 @@ export default function NotesList({handleEdit}){
 
         fetchNotes();
     }, []);
+
+    const displayedNotes = showPinnedOnly ? notes.filter((note) => note.pinned) : notes;
 
     //Delete note when user clicks delete button
     const handleDelete = async (noteId) => {
@@ -71,7 +73,7 @@ export default function NotesList({handleEdit}){
     //Show all notes
     return (
         <div className="ml-50 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 p-4">
-            {notes.map((note) => {
+            {displayedNotes.map((note) => {
                 const id= note._id || note.id;
 
                 return (
