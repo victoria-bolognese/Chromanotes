@@ -1,9 +1,13 @@
 import React, {useState} from "react";
 import api from "../lib/axios";
+
 import NotesList from "../components/NotesList";
+import Sidebar from "../components/Sidebar";
+import Header from "../components/Header";
+import NoteForm from "../components/NoteForm";
+
 import Note from "../../../backend/src/models/Note";
 
-import { RiPushpinFill } from "react-icons/ri";
 
 
 function HomePage() {
@@ -106,54 +110,8 @@ function HomePage() {
     );
 };
 
-// Header component with title and Add Note button. Goes at the top of the page.
-function Header({ onAddNote }) {
-    return (
-        <header className="flex justify-between bg-gray-200">
-            <h1 className="ml-52">ChromaNotes</h1>
-            <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={onAddNote}> Add Note </button>
-        </header>
-    );
-}
 
-function Sidebar({showPinnedOnly, setShowPinnedOnly}) {
-    return (
-        <div className="bg-gray-100 p-4 w-50 fixed h-full ">
-            <button className={`flex items-center gap-2 px-3 py-1 ${showPinnedOnly ? "bg-gray-200" : "bg-gray-100"} hover:bg-gray-300 cursor-pointer rounded`} onClick={() => setShowPinnedOnly(!showPinnedOnly)}>
-                <RiPushpinFill className="w-5 h-5 text-yellow-500" /> Pinned 
-            </button>
-        </div>
-    )
-}
-// Must provide onSubmit prop from wherever this form is used. The form doesn't make any API calls itself. onSubmit is 
-// whatever function you want to run when the form is submitted. 
 
-// noteTitle and noteContent are optional. If provided, they will be the initial value of the title and content input fields (say when editing a note)
-function NoteForm({purpose, onSubmit, noteTitle, noteContent, handleBackButton}) {
-    const [title, setTitle] = useState(
-        noteTitle === null ? "" : noteTitle
-    );
-    const [content, setContent] = useState(
-        noteContent === null ? "" : noteContent
-    );
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        onSubmit({title, content });
-    };
-
-    return (
-        <div className="min-h-[90vh] flex items-center">
-            <div className="md:w-106 mx-auto bg-blue-200 active:none">
-                    <form className="grid" onSubmit={handleSubmit}>
-                        <input className="outline-none" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} />
-                        <textarea className="outline-none" id="note-content" style={{ rows: 5, cols: 20 }} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)}></textarea>
-                        <button className="bg-blue-400 mx-auto md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
-                    </form>
-                    <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={handleBackButton} > Back </button>
-            </div>
-        </div>
-    );
-}
 
 export default HomePage;
