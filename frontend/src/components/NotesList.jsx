@@ -4,9 +4,12 @@ import { useState } from "react";
 import api from "../lib/axios";
 import toast from "react-hot-toast";
 import { TrashIcon } from "@heroicons/react/24/solid";
+
 import { RiPushpinFill } from "react-icons/ri";
 import { MdEdit } from "react-icons/md";
 import { RiUnpinFill } from "react-icons/ri";
+import { FaPlusCircle } from "react-icons/fa";
+
 
 //Show all notes
 export default function NotesList({showPinnedOnly, handleEdit}){
@@ -81,18 +84,32 @@ export default function NotesList({showPinnedOnly, handleEdit}){
                         <div className="card-body flex flex-col justify-between">
                             <h3 className="card-title text-base">{note.title}</h3>
                             <p className="text-sm whitespace-pre-wrap">{note.content}</p>
+                            <div className="flex justify-between">
 
-                            <div className="flex justify-end mt-4">
-                                <button className="cursor-pointer mr-2" onClick={() => handleUpdatePin(note)}>
-                                    {note.pinned ? <RiPushpinFill className="w-5 h-5 text-yellow-500" /> : <RiUnpinFill className="w-5 h-5 text-gray-400" />}
-                                </button>
-                                <button className="cursor-pointer mr-2" onClick={() => handleEdit && handleEdit(note)} >
-                                    <MdEdit className="w-5 h-5" />
-                                </button>
-                                <button  className="cursor-pointer mr-2" onClick={() => handleDelete(id)}>
-                                    <TrashIcon className="w-5 h-5 text-red-600" />
-                                </button>
+                                <div className="flex justify-start mt-4 ">
+                                    <div className ="ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> Tag </div>
+                                    <button> <FaPlusCircle /> </button>
+                                </div>
+
+                                <div className="flex justify-end mt-4">
+                                    <button className="cursor-pointer mr-2" onClick={() => handleUpdatePin(note)}>
+                                        {note.pinned ? <RiPushpinFill className="w-5 h-5 text-yellow-500" /> : <RiUnpinFill className="w-5 h-5 text-gray-400" />}
+                                    </button>
+                                    <button className="cursor-pointer mr-2" onClick={() => handleEdit && handleEdit(note)} >
+                                        <MdEdit className="w-5 h-5" />
+                                    </button>
+                                    <button  className="cursor-pointer mr-2" onClick={() => handleDelete(id)}>
+                                        <TrashIcon className="w-5 h-5 text-red-600" />
+                                    </button>
+                                </div>
+                                
+                            
                             </div>
+
+
+
+
+
                         </div>
                     </div>
                 );
