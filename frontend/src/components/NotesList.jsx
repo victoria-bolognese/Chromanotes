@@ -18,7 +18,7 @@ export default function NotesList({showPinnedOnly, handleEdit}){
         const fetchNotes = async () => {
             try {
                 const res = await api.get("/notes"); 
-                setNotes (res.data || []);
+                setNotes (res.data.sort((a, b) => b.pinned - a.pinned) || []);
             }catch(error){
                 toast.error("Failed to load notes");
             }finally{
@@ -49,11 +49,21 @@ export default function NotesList({showPinnedOnly, handleEdit}){
     };
 
     const handleUpdatePin = async (note) => {
-        var previousNotes = notes;
-        previousNotes = previousNotes.map((n) => n._id === note._id ? { ...n, pinned: !n.pinned } : n );
-        previousNotes = previousNotes.sort((a,b) => b.pinned - a.pinned);
-        console.log(previousNotes);
-        setNotes(previousNotes);
+        const previousNotes = notes;
+
+        // Update UI
+        let updatedNotes = previousNotes.map((n) => n._id === note._id ? { ...n, pinned: !n.pinned } : n );
+        updatedNotes = updatedNotes.sort((a,b) => b.pinned - a.pinned);
+        setNotes(updatedNotes);
+        console.log(updatedNotes);
+
+        try{
+            await api.patch(`/notes/${note._id}/pin`);
+            toast.success(note.pinned ? "Note unpinned" : "Note pinned");
+        } catch (error) {
+            setNotes(previousNotes);
+            toast.error("Failed to update pin status");
+        }
     }
 
     //Loading
