@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 
 import notesRoutes from "./routes/notesRoutes.js";
+import tagsRoutes from "./routes/tagsRoutes.js";
 import { connectDB } from "./config/db.js";
 
 dotenv.config();
@@ -20,6 +21,7 @@ app.use(
 );
 
 app.use("/api/notes", notesRoutes);
+app.use("/api/tags", tagsRoutes);
 
 // connect to database
 connectDB();
