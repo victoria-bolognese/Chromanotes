@@ -16,6 +16,7 @@ export default function NotesList({showPinnedOnly, handleEdit}){
     const [notes, setNotes] = useState([]);
     const [loading, setLoading] = useState(true);
 
+    const [noteToEditTag, setNoteToEditTag] = useState(null);
     //Load notes
     useEffect(() => {
         const fetchNotes = async () => {
@@ -32,7 +33,28 @@ export default function NotesList({showPinnedOnly, handleEdit}){
         fetchNotes();
     }, []);
 
+    useEffect(() => {
+    const handleClick = (event) => {
+        // If click is NOT inside either the button that opens the tag menu
+        // or the tag menu itself, close it.
+        if (
+        !event.target.closest(".note-tag-button") &&
+        !event.target.closest(".note-tag-menu")
+        ) {
+        setNoteToEditTag(null);
+        }
+    };
+
+    window.addEventListener("click", handleClick);
+    return () => window.removeEventListener("click", handleClick);
+    }, []);
+
     const displayedNotes = showPinnedOnly ? notes.filter((note) => note.pinned) : notes;
+
+    const handleEditTag = (note) => {
+        console.log("Editing tag for note:", note);
+        setNoteToEditTag(note);
+    };
 
     //Delete note when user clicks delete button
     const handleDelete = async (noteId) => {
@@ -58,7 +80,7 @@ export default function NotesList({showPinnedOnly, handleEdit}){
         console.log(previousNotes);
         setNotes(previousNotes);
     }
-
+    
     //Loading
     if (loading){
         return <div className="text-center py-10">Loading notes...</div>;
@@ -80,15 +102,21 @@ export default function NotesList({showPinnedOnly, handleEdit}){
                 const id= note._id || note.id;
 
                 return (
-                    <div key={id} className="card bg-base-200 shadow">
+                    <div key={id} className="shadow">
                         <div className="card-body flex flex-col justify-between">
                             <h3 className="card-title text-base">{note.title}</h3>
                             <p className="text-sm whitespace-pre-wrap">{note.content}</p>
                             <div className="flex justify-between">
 
-                                <div className="flex justify-start mt-4 ">
-                                    <div className ="ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> Tag </div>
-                                    <button> <FaPlusCircle /> </button>
+                                <div className="relative flex justify-start mt-4 ">
+                                    <div className ="note-tag-button ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> Tag </div>
+                                    <button onClick={(e) => {e.stopPropagation(); handleEditTag(note)}}> <FaPlusCircle /> </button>
+                                    {noteToEditTag !== null && noteToEditTag._id === note._id && 
+                                        <div className="note-tag-menu absolute top-full left-10 mt-2 z-50 w-50 bg-white dark:bg-neutral-800 border border-gray-300">
+                                            Menu to add tags to note will go here!
+                                        </div>
+                                    }
+
                                 </div>
 
                                 <div className="flex justify-end mt-4">
@@ -105,11 +133,6 @@ export default function NotesList({showPinnedOnly, handleEdit}){
                                 
                             
                             </div>
-
-
-
-
-
                         </div>
                     </div>
                 );
