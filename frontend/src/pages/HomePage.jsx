@@ -5,6 +5,7 @@ import NotesList from "../components/NotesList";
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import NoteForm from "../components/NoteForm";
+import EditTagsForm from "../components/EditTagsForm";
 
 import Note from "../../../backend/src/models/Note";
 
@@ -22,6 +23,8 @@ function HomePage() {
     // State to control whether to show only pinned notes
     const [showPinnedOnly, setShowPinnedOnly] = useState(false);
 
+    // State to control the edit tags form 
+    const [showEditTagsForm, setShowEditTagsForm] = useState(false);
 
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
     const handleAddNoteFormSubmit = async ({title, content }) => {
@@ -85,11 +88,12 @@ function HomePage() {
     return (
         <div>
             <Header onAddNote={handleAddNoteButtonClick} />
-            <Sidebar showPinnedOnly={showPinnedOnly} setShowPinnedOnly={setShowPinnedOnly} />
+            <Sidebar showPinnedOnly={showPinnedOnly} setShowPinnedOnly={setShowPinnedOnly} showEditTagsForm={showEditTagsForm} setShowEditTagsForm={setShowEditTagsForm} />
             {!displayAddNoteForm && !displayEditNoteForm &&
                 <div>
 
                 <NotesList showPinnedOnly={showPinnedOnly} handleEdit={handleEditNoteButtonClick} />
+                {showEditTagsForm && <EditTagsForm setShowEditTagsForm={setShowEditTagsForm} />}
 
                 </div>
             }

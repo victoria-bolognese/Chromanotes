@@ -3,8 +3,8 @@ import React from "react";
 import { useState } from "react";
 import api from "../lib/axios";
 import toast from "react-hot-toast";
-import { TrashIcon } from "@heroicons/react/24/solid";
 
+import { TrashIcon } from "@heroicons/react/24/solid";
 import { RiPushpinFill } from "react-icons/ri";
 import { MdEdit } from "react-icons/md";
 import { RiUnpinFill } from "react-icons/ri";
@@ -112,8 +112,13 @@ export default function NotesList({showPinnedOnly, handleEdit}){
                                     <div className ="note-tag-button ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> Tag </div>
                                     <button onClick={(e) => {e.stopPropagation(); handleEditTag(note)}}> <FaPlusCircle /> </button>
                                     {noteToEditTag !== null && noteToEditTag._id === note._id && 
-                                        <div className="note-tag-menu absolute top-full left-10 mt-2 z-50 w-50 bg-white dark:bg-neutral-800 border border-gray-300">
-                                            Menu to add tags to note will go here!
+                                        <div className="shadow note-tag-menu absolute top-full left-10 mt-2 z-50 w-50 bg-white dark:bg-neutral-800 border border-gray-300">
+                                            <div className ="note-tag-button inline-block ps-2 mt-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> Tag1 </div>
+                                            <div className ="note-tag-button inline-block ps-2 mt-2 mb-1 ml-2 mr-2 bg-green-200 rounded-full px-2 py-1"> Tag2 </div>
+                                            <div className ="block ml-3">
+                                                New Tag
+                                                <input type="text" className="border border-gray-300 rounded mb-2 px-2 py-1 w-40" placeholder="Enter tag name" />
+                                            </div>
                                         </div>
                                     }
 
@@ -140,3 +145,4 @@ export default function NotesList({showPinnedOnly, handleEdit}){
         </div>
     );
 }
+
