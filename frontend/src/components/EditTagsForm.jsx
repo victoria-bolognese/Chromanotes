@@ -8,7 +8,10 @@ import { MdEdit } from "react-icons/md";
 import { TrashIcon } from "@heroicons/react/24/solid";
 
 
-function EditTagsForm({ setShowEditTagsForm }) {
+function EditTagsForm({tags, setTags, setShowEditTagsForm }) {
+    const [tagToEdit, setTagToEdit] = useState("");
+    const [editing, setEditing] = useState(false);
+
     return (
     <div className="fixed inset-0 bg-black/10 flex items-center justify-center z-50 " id="myModal">
         <div className="bg-white w-4/5 max-w-lg p-6 rounded shadow-lg relative">

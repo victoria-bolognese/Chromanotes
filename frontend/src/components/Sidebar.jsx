@@ -6,6 +6,7 @@ import { MdEdit } from "react-icons/md";
 import { FaTag } from "react-icons/fa";
 
 function Sidebar({showPinnedOnly, setShowPinnedOnly, showEditTagsForm, setShowEditTagsForm}) {
+    
     return (
         <div className="bg-gray-100 p-4 w-50 fixed h-full ">
             <div className="h-50">

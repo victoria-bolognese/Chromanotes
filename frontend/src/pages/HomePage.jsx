@@ -26,6 +26,8 @@ function HomePage() {
     // State to control the edit tags form 
     const [showEditTagsForm, setShowEditTagsForm] = useState(false);
 
+    const [tags, setTags] = useState([]);
+    
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
     const handleAddNoteFormSubmit = async ({title, content }) => {
         if(!title || !content) {
@@ -88,25 +90,24 @@ function HomePage() {
     return (
         <div>
             <Header onAddNote={handleAddNoteButtonClick} />
-            <Sidebar showPinnedOnly={showPinnedOnly} setShowPinnedOnly={setShowPinnedOnly} showEditTagsForm={showEditTagsForm} setShowEditTagsForm={setShowEditTagsForm} />
+            <Sidebar showPinnedOnly={showPinnedOnly} setShowPinnedOnly={setShowPinnedOnly} tags={tags} showEditTagsForm={showEditTagsForm} setShowEditTagsForm={setShowEditTagsForm} />
             {!displayAddNoteForm && !displayEditNoteForm &&
                 <div>
-
-                <NotesList showPinnedOnly={showPinnedOnly} handleEdit={handleEditNoteButtonClick} />
-                {showEditTagsForm && <EditTagsForm setShowEditTagsForm={setShowEditTagsForm} />}
+                    <NotesList showPinnedOnly={showPinnedOnly} handleEdit={handleEditNoteButtonClick} />
+                    {showEditTagsForm && <EditTagsForm tags={tags} setTags={setTags} setShowEditTagsForm={setShowEditTagsForm} />}
 
                 </div>
             }
 
             {!displayAddNoteForm && displayEditNoteForm &&
-                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} handleBackButton={handleNoteFormBackButton} />
+                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} tags={tags} handleBackButton={handleNoteFormBackButton} />
             }
 
 
 
             {/* If displayAddNoteForm is true, show the NoteForm component */}
             {displayAddNoteForm && 
-                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} handleBackButton={handleNoteFormBackButton} />
+                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} tags={tags} handleBackButton={handleNoteFormBackButton} />
             }
 
             
