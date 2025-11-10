@@ -12,13 +12,31 @@ import { RiUnpinFill } from "react-icons/ri";
 export default function NotesList({showPinnedOnly, handleEdit}){
     const [notes, setNotes] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [sortOrder, setSortOrder] = useState("modifiedLatest");
+    const sortNotes = (notes, sortOrder) => {
+    return (notes || []).sort((a, b) => {
+            if (b.pinned !== a.pinned) return b.pinned - a.pinned;
 
+            switch (sortOrder) {
+            case "createdEarliest":
+                return new Date(a.createdAt) - new Date(b.createdAt);
+            case "createdLatest":
+                return new Date(b.createdAt) - new Date(a.createdAt);
+            case "modifiedEarliest":
+                return new Date(a.updatedAt) - new Date(b.updatedAt);
+            case "modifiedLatest":
+                return new Date(b.updatedAt) - new Date(a.updatedAt);
+            default:
+                return 0;
+            }
+        });
+    };
     //Load notes
     useEffect(() => {
         const fetchNotes = async () => {
             try {
                 const res = await api.get("/notes"); 
-                setNotes (res.data.sort((a, b) => b.pinned - a.pinned) || []);
+                setNotes (sortNotes(res.data, sortOrder) || []);
             }catch(error){
                 toast.error("Failed to load notes");
             }finally{
@@ -27,7 +45,8 @@ export default function NotesList({showPinnedOnly, handleEdit}){
         };
 
         fetchNotes();
-    }, []);
+    }, [sortOrder]);
+    
 
     const displayedNotes = showPinnedOnly ? notes.filter((note) => note.pinned) : notes;
 
@@ -82,31 +101,46 @@ export default function NotesList({showPinnedOnly, handleEdit}){
 
     //Show all notes
     return (
-        <div className="ml-50 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 p-4">
-            {displayedNotes.map((note) => {
-                const id= note._id || note.id;
+        <div>
+            <div className="mt-2 mb-2 flex-row-reverse flex">
+                <div className="bg-gray-200 p-2 relative group mr-8">
+                    <div className="cursor-pointer w-40 text-center">
+                        Sort Notes
+                    </div>
+                    <div className="absolute top-full hidden group-hover:block bg-gray-200 min-w-[100px] shadow-lg p-3">
+                        <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("createdEarliest")}> Date Created (Earliest)</button>
+                        <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("createdLatest")}> Date Created (Latest)</button>
+                        <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("modifiedEarliest")}> Date Modified (Earliest)</button>
+                        <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("modifiedLatest")}> Date Modified (Latest)</button>
+                    </div>
+                </div>                   
+            </div>
+            <div className="ml-50 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 p-4">
+                {displayedNotes.map((note) => {
+                    const id= note._id || note.id;
 
-                return (
-                    <div key={id} className="card bg-base-200 shadow">
-                        <div className="card-body flex flex-col justify-between">
-                            <h3 className="card-title text-base">{note.title}</h3>
-                            <p className="text-sm whitespace-pre-wrap">{note.content}</p>
+                    return (
+                        <div key={id} className="card bg-base-200 shadow">
+                            <div className="card-body flex flex-col justify-between">
+                                <h3 className="card-title text-base">{note.title}</h3>
+                                <p className="text-sm whitespace-pre-wrap">{note.content}</p>
 
-                            <div className="flex justify-end mt-4">
-                                <button className="cursor-pointer mr-2" onClick={() => handleUpdatePin(note)}>
-                                    {note.pinned ? <RiPushpinFill className="w-5 h-5 text-yellow-500" /> : <RiUnpinFill className="w-5 h-5 text-gray-400" />}
-                                </button>
-                                <button className="cursor-pointer mr-2" onClick={() => handleEdit && handleEdit(note)} >
-                                    <MdEdit className="w-5 h-5" />
-                                </button>
-                                <button  className="cursor-pointer mr-2" onClick={() => handleDelete(id)}>
-                                    <TrashIcon className="w-5 h-5 text-red-600" />
-                                </button>
+                                <div className="flex justify-end mt-4">
+                                    <button className="cursor-pointer mr-2" onClick={() => handleUpdatePin(note)}>
+                                        {note.pinned ? <RiPushpinFill className="w-5 h-5 text-yellow-500" /> : <RiUnpinFill className="w-5 h-5 text-gray-400" />}
+                                    </button>
+                                    <button className="cursor-pointer mr-2" onClick={() => handleEdit && handleEdit(note)} >
+                                        <MdEdit className="w-5 h-5" />
+                                    </button>
+                                    <button  className="cursor-pointer mr-2" onClick={() => handleDelete(id)}>
+                                        <TrashIcon className="w-5 h-5 text-red-600" />
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                );
-            })}
+                    );
+                })}
+            </div>
         </div>
     );
 }
