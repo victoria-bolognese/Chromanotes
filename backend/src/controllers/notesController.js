@@ -6,6 +6,7 @@ export async function getAllNotes(_, res) {
     const notes = await Note.find();
     res.status(200).json(notes);
   } catch (error) {
+    console.error("Error in getAllNotes controller", error);
     res.status(500).send("Internal Server Error");
   }
 }
@@ -41,7 +42,6 @@ export async function deleteNote(req, res) {
       .json({ message: "Note deleted successfully", note: deletedNote });
   } catch (error) {
     console.error("Error in deleteNote controller", error);
-
     res.status(500).json({ message: "Internal server error" });
   }
 }
@@ -63,5 +63,22 @@ export async function updateNote(req, res) {
   } catch (error) {
     console.error("Error in updateNote controller", error);
     res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+export async function getNotesByTag(req, res) {
+  try {
+    const { tagId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(tagId)) {
+      return res.status(400).json({ message: "Invalid tag ID" });
+    }
+
+    const notes = await Note.find({ tags: tagId }).populate("tags");
+
+    res.status(200).json(notes);
+  } catch (error) {
+    console.error("Error in getNotesByTag controller", error);
+    res.status(500).send("Internal Server Error");
   }
 }
