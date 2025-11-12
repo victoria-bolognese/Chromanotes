@@ -21,15 +21,6 @@ export async function getAllPinnedNotes(_, res) {
   }
 }
 
-export async function getAllPinnedNotes(_, res) {
-  try {
-    const notes = await Note.find({ pinned: true });
-    res.status(200).json(notes);
-  } catch (error) {
-    res.status(500).send("Internal Server Error");
-  }
-}
-
 export async function createNote(req, res) {
   try {
     const { title, content, color } = req.body;
