@@ -95,6 +95,60 @@ export async function getNotesByTag(req, res) {
   }
 }
 
+export async function addTagToNote(req, res) {
+  try {
+    const { noteId, tagId } = req.params;
+
+    if (
+      !mongoose.Types.ObjectId.isValid(noteId) ||
+      !mongoose.Types.ObjectId.isValid(tagId)
+    ) {
+      return res.status(400).json({ message: "Invalid note ID or tag ID" });
+    }
+
+    const note = await Note.findById(noteId);
+    if (!note) {
+      return res.status(404).json({ message: "Note not found" });
+    }
+
+    if (!note.tags.includes(tagId)) {
+      note.tags.push(tagId);
+      await note.save();
+    }
+
+    res.status(200).json(note);
+  } catch (error) {
+    console.error("Error in addTagToNote controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+export async function removeTagFromNote(req, res) {
+  try {
+    const { noteId, tagId } = req.params;
+
+    if (
+      !mongoose.Types.ObjectId.isValid(noteId) ||
+      !mongoose.Types.ObjectId.isValiud(tagId)
+    ) {
+      return res.status(400).json({ message: "Invalid note ID or tag ID" });
+    }
+
+    const note = await Note.findById(noteId);
+    if (!note) {
+      return res.status(404).json({ message: "Note not found" });
+    }
+
+    note.tags = note.tags.filter((tag) => tag.toString() !== tagId.toString());
+    await note.save();
+
+    res.status(200).json(note);
+  } catch (error) {
+    console.error("Error in removeTagFromNote controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
+
 export async function togglePinNote(req, res) {
   try {
     const { id } = req.params;
