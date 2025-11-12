@@ -21,6 +21,11 @@ const noteSchema = new mongoose.Schema(
       required: false,
       default: false,
     },
+        color: {
+      type: String,
+      required: false,
+      default: "#FFFFFF", // Default white background
+    },
   },
   { timestamps: true }
 );
