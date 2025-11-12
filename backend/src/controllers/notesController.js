@@ -23,8 +23,8 @@ export async function getAllPinnedNotes(_, res) {
 
 export async function createNote(req, res) {
   try {
-    const { title, content, color } = req.body;
-    const note = new Note({ title, content, color});
+    const { title, content, color, fontStyle, fontSize } = req.body;
+    const note = new Note({ title, content, color, fontStyle, fontSize});
 
     const savedNote = await note.save();
     res.status(201).json(savedNote);
@@ -58,10 +58,10 @@ export async function deleteNote(req, res) {
 
 export async function updateNote(req, res) {
   try {
-    const { title, content, color } = req.body;
+    const { title, content, color, fontStyle, fontSize } = req.body;
     const updatedNote = await Note.findByIdAndUpdate(
       req.params.id,
-      { title, content, color },
+      { title, content, color, fontStyle, fontSize },
       {
         new: true,
       }

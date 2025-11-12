@@ -26,6 +26,16 @@ const noteSchema = new mongoose.Schema(
       required: false,
       default: "#FFFFFF", // Default: white 
     },
+    fontStyle: {
+      type: String,
+      required: false, 
+      default: "Arial", 
+    },
+    fontSize: {
+      type: Number,
+      required: false,
+      default: 14,
+    },
   },
   { timestamps: true }
 );
