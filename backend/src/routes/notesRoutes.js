@@ -5,6 +5,8 @@ import {
   deleteNote,
   updateNote,
   getNotesByTag,
+  addTagToNote,
+  removeTagFromNote,
   togglePinNote,
   getAllPinnedNotes,
 } from "../controllers/notesController.js";
@@ -16,6 +18,8 @@ router.post("/", createNote);
 router.delete("/:id", deleteNote);
 router.put("/:id", updateNote);
 router.get("/tag/:tagId", getNotesByTag);
+router.post("/:id/tags", addTagToNote);
+router.delete("/:id/tags/:tagId", removeTagFromNote);
 router.patch("/:id/pin", togglePinNote);
 router.get("/pinned", getAllPinnedNotes);
 
