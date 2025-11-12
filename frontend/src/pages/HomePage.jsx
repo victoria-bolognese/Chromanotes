@@ -22,40 +22,40 @@ function HomePage() {
     // State to control whether to show only pinned notes
     const [showPinnedOnly, setShowPinnedOnly] = useState(false);
 
-
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
-    const handleAddNoteFormSubmit = async ({title, content }) => {
+    const handleAddNoteFormSubmit = async ({title, content, colour, fontFamily }) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
         }
-
-        try{
-            const note = await api.post("/notes", {title, content});
-            console.log("Note added successfully, ", note);
+ 
+        try{ 
+            const { data: saved } = await api.post("/notes", {title, content, colour, fontFamily});
+            console.log("Note added successfully", saved);
             setDisplayAddNoteForm(false);
-        } catch (error) {
-            console.error("Error adding note:", error);
-        }
-    };
+    } catch (error) {
+      console.error("Error adding note:", error);
+    }
+  };
+
 
     
     // When the Edit Note form is submitted, make a PUT request to edit the note and hide the NoteForm component
-    const handleEditNoteFormSubmit = async ({title, content}) => {
+    const handleEditNoteFormSubmit = async ({title, content, colour, fontFamily}) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
         }
 
         try {
-            const note = await api.put(`/notes/${noteToEdit._id}`, {title, content});
-            console.log("Note edited successfully, ", note);
-            setDisplayEditNoteForm(false);
-            setNoteToEdit(null);
+          const { data: updated } = await api.put(`/notes/${noteToEdit._id}`, {title, content, colour, fontFamily});
+          console.log("Note edited successfully", updated);
+          setDisplayEditNoteForm(false);
+          setNoteToEdit(null);
         } catch (error) {
-            console.error("Error editing note:", error);
-        }
-    };
+          console.error("Error editing note:", error);
+      }
+  };
 
     // When the Add Note button is clicked, show the NoteForm component
     const handleAddNoteButtonClick = () => {
@@ -95,7 +95,7 @@ function HomePage() {
             }
 
             {!displayAddNoteForm && displayEditNoteForm &&
-                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} handleBackButton={handleNoteFormBackButton} />
+                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} noteColour={noteToEdit.colour} noteFontFamily={noteToEdit.fontFamily} handleBackButton={handleNoteFormBackButton} />
             }
 
 

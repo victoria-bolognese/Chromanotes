@@ -35,18 +35,17 @@ export default function NotesList({showPinnedOnly, handleEdit}){
     useEffect(() => {
         const fetchNotes = async () => {
             try {
-                const res = await api.get("/notes"); 
-                setNotes (sortNotes(res.data, sortOrder) || []);
-            }catch(error){
+                const res = await api.get("/notes");
+                setNotes(sortNotes(res.data, sortOrder) || []);
+      
+            } catch(error) {
                 toast.error("Failed to load notes");
-            }finally{
+            } finally {
                 setLoading(false);
             }
         };
-
         fetchNotes();
     }, [sortOrder]);
-    
 
     const displayedNotes = showPinnedOnly ? notes.filter((note) => note.pinned) : notes;
 
@@ -99,6 +98,8 @@ export default function NotesList({showPinnedOnly, handleEdit}){
         );
     }
 
+
+
     //Show all notes
     return (
         <div>
@@ -118,10 +119,28 @@ export default function NotesList({showPinnedOnly, handleEdit}){
             <div className="ml-50 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 p-4">
                 {displayedNotes.map((note) => {
                     const id= note._id || note.id;
-
+                    const bg = note.colour || "#FDE68A";
+                    const getFontStyle = (fontValue) => {
+                        const fontMap = {
+                            arial: "Arial, sans-serif",
+                            times: "'Times New Roman', serif",
+                            comic: "'Comic Sans MS', cursive", 
+                            georgia: "Georgia, serif",
+                            verdana: "Verdana, sans-serif",
+                            courier: "'Courier New', monospace",
+                            impact: "Impact, sans-serif",
+                            trebuchet: "'Trebuchet MS', sans-serif",
+                            garamond: "Garamond, serif",
+                            brush: "'Brush Script MT', cursive"
+                        };
+                        return fontMap[fontValue] || "Arial, sans-serif";
+                    };
+                    const fontStyle = {
+                        fontFamily:getFontStyle(note.fontFamily)
+                    };
                     return (
-                        <div key={id} className="card bg-base-200 shadow">
-                            <div className="card-body flex flex-col justify-between">
+                        <div key={id} className="card shadow" style={{backgroundColor: bg}}> 
+                            <div className="card-body flex flex-col justify-between" style={fontStyle}> 
                                 <h3 className="card-title text-base">{note.title}</h3>
                                 <p className="text-sm whitespace-pre-wrap">{note.content}</p>
 
