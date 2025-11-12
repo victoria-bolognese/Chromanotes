@@ -5,6 +5,8 @@ import {
   deleteNote,
   updateNote,
   getNotesByTag,
+  addTagToNote,
+  removeTagFromNote,
 } from "../controllers/notesController.js";
 
 const router = express.Router();
@@ -14,5 +16,7 @@ router.post("/", createNote);
 router.delete("/:id", deleteNote);
 router.put("/:id", updateNote);
 router.get("/tag/:tagId", getNotesByTag);
+router.post("/:id/tags", addTagToNote);
+router.delete("/:id/tags/:tagId", removeTagFromNote);
 
 export default router;
