@@ -10,6 +10,12 @@ const noteSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    tags: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Tag",
+      },
+    ],
     pinned: {
       type: Boolean,
       required: false,

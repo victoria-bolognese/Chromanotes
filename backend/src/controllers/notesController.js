@@ -6,6 +6,17 @@ export async function getAllNotes(_, res) {
     const notes = await Note.find();
     res.status(200).json(notes);
   } catch (error) {
+    console.error("Error in getAllNotes controller", error);
+    res.status(500).send("Internal Server Error");
+  }
+}
+
+export async function getAllPinnedNotes(_, res) {
+  try {
+    const notes = await Note.find({ pinned: true });
+    res.status(200).json(notes);
+  } catch (error) {
+    console.error("Error in getAllNotes controller", error);
     res.status(500).send("Internal Server Error");
   }
 }
@@ -50,7 +61,6 @@ export async function deleteNote(req, res) {
       .json({ message: "Note deleted successfully", note: deletedNote });
   } catch (error) {
     console.error("Error in deleteNote controller", error);
-
     res.status(500).json({ message: "Internal server error" });
   }
 }
@@ -64,9 +74,43 @@ export async function updateNote(req, res) {
       {
         new: true,
       }
+  try {
+    const { title, content } = req.body;
+    const updatedNote = await Note.findByIdAndUpdate(
+      req.params.id,
+      { title, content },
+      {
+        new: true,
+      }
     );
     if (!updatedNote)
       return res.status(404).json({ message: "Note not found" });
+    if (!updatedNote)
+      return res.status(404).json({ message: "Note not found" });
+
+    res.status(200).json(updatedNote);
+  } catch (error) {
+    console.error("Error in updateNote controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+export async function getNotesByTag(req, res) {
+  try {
+    const { tagId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(tagId)) {
+      return res.status(400).json({ message: "Invalid tag ID" });
+    }
+
+    const notes = await Note.find({ tags: tagId }).populate("tags");
+
+    res.status(200).json(notes);
+  } catch (error) {
+    console.error("Error in getNotesByTag controller", error);
+    res.status(500).send("Internal Server Error");
+  }
+}
 
     res.status(200).json(updatedNote);
   } catch (error) {
