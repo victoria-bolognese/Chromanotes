@@ -10,10 +10,31 @@ const noteSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    tags: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Tag",
+      },
+    ],
     pinned: {
       type: Boolean,
       required: false,
       default: false,
+    },
+    color: {
+      type: String,
+      required: false,
+      default: "#FFFFFF", // Default: white 
+    },
+    fontStyle: {
+      type: String,
+      required: false, 
+      default: "Arial", 
+    },
+    fontSize: {
+      type: Number,
+      required: false,
+      default: 14,
     },
   },
   { timestamps: true }

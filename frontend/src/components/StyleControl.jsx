@@ -21,7 +21,7 @@ const FONTS = [
   { value: "brush", label: "Brush Script", fontFamily: "'Brush Script MT', cursive" }
 ];
 
-export default function StyleControl({colour, setColour, fontFamily, setFont}){
+export default function StyleControl({color, setColour, fontStyle, setFont}){
     return (
         <div className="space-y-3 mt-4">
             {/* Colour Options */}
@@ -42,7 +42,7 @@ export default function StyleControl({colour, setColour, fontFamily, setFont}){
             {/* Font Selector */}
             <div>
                 <p className="text-sm mb-1 font-medium">Font:</p>
-                <select className="select select-bordered select-sm" value={fontFamily} onChange={(e) => setFont(e.target.value)}>
+                <select className="select select-bordered select-sm" value={fontStyle} onChange={(e) => setFont(e.target.value)}>
                     {FONTS.map((font) => (
                         <option key={font.value} value={font.value}>{font.label}</option>
                     ))}

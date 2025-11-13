@@ -23,14 +23,14 @@ function HomePage() {
     const [showPinnedOnly, setShowPinnedOnly] = useState(false);
 
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
-    const handleAddNoteFormSubmit = async ({title, content, colour, fontFamily }) => {
+    const handleAddNoteFormSubmit = async ({title, content, color, fontStyle }) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
         }
  
         try{ 
-            const { data: saved } = await api.post("/notes", {title, content, colour, fontFamily});
+            const { data: saved } = await api.post("/notes", {title, content, color, fontStyle});
             console.log("Note added successfully", saved);
             setDisplayAddNoteForm(false);
     } catch (error) {
@@ -41,14 +41,14 @@ function HomePage() {
 
     
     // When the Edit Note form is submitted, make a PUT request to edit the note and hide the NoteForm component
-    const handleEditNoteFormSubmit = async ({title, content, colour, fontFamily}) => {
+    const handleEditNoteFormSubmit = async ({title, content, color, fontStyle}) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
         }
 
         try {
-          const { data: updated } = await api.put(`/notes/${noteToEdit._id}`, {title, content, colour, fontFamily});
+          const { data: updated } = await api.put(`/notes/${noteToEdit._id}`, {title, content, color, fontStyle});
           console.log("Note edited successfully", updated);
           setDisplayEditNoteForm(false);
           setNoteToEdit(null);
@@ -95,7 +95,7 @@ function HomePage() {
             }
 
             {!displayAddNoteForm && displayEditNoteForm &&
-                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} noteColour={noteToEdit.colour} noteFontFamily={noteToEdit.fontFamily} handleBackButton={handleNoteFormBackButton} />
+                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} noteColour={noteToEdit.color} noteFontFamily={noteToEdit.fontStyle} handleBackButton={handleNoteFormBackButton} />
             }
 
 

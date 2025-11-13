@@ -31,24 +31,24 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteFo
 
     //States for style
     const [colour, setColour] = useState(noteColour ?? "#FDE68A"); //default colour
-    const [fontFamily, setFont] = useState(noteFontFamily ?? "arial");
+    const [fontStyle, setFont] = useState(noteFontFamily ?? "arial");
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        onSubmit({title, content, colour, fontFamily });
+        onSubmit({title, content, color: colour, fontStyle });
     };
 
-    const fontStyle = {
-        fontFamily: getFontFamily(fontFamily)
+    const textStyle = {
+        fontFamily: getFontFamily(fontStyle)
     };
 
     return (
         <div className="min-h-[90vh] flex items-center">
             <div className="md:w-106 mx-auto active:none" style={{backgroundColor: colour}}>
                     <form className="grid" onSubmit={handleSubmit}>
-                        <input className="outline-none" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} style={fontStyle} />
-                        <textarea className="outline-none" id="note-content" rows={5} cols={20} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)} style={fontStyle}></textarea>
-                        <StyleControl colour={colour} setColour={setColour} fontFamily={fontFamily} setFont={setFont}/>
+                        <input className="outline-none" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} style={textStyle} />
+                        <textarea className="outline-none" id="note-content" rows={5} cols={20} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)} style={textStyle}></textarea>
+                        <StyleControl colour={colour} setColour={setColour} fontFamily={fontStyle} setFont={setFont}/>
                         <button className="bg-blue-400 mx-auto md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
                     </form>
                     <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={handleBackButton} > Back </button>

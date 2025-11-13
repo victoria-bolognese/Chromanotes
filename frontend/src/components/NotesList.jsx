@@ -119,7 +119,7 @@ export default function NotesList({showPinnedOnly, handleEdit}){
             <div className="ml-50 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 p-4">
                 {displayedNotes.map((note) => {
                     const id= note._id || note.id;
-                    const bg = note.colour || "#FDE68A";
+                    const bg = note.color || "#FDE68A";
                     const getFontStyle = (fontValue) => {
                         const fontMap = {
                             arial: "Arial, sans-serif",
@@ -136,7 +136,7 @@ export default function NotesList({showPinnedOnly, handleEdit}){
                         return fontMap[fontValue] || "Arial, sans-serif";
                     };
                     const fontStyle = {
-                        fontFamily:getFontStyle(note.fontFamily)
+                        fontFamily:getFontStyle(note.fontStyle)
                     };
                     return (
                         <div key={id} className="card shadow" style={{backgroundColor: bg}}> 
