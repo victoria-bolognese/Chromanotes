@@ -21,7 +21,7 @@ const FONTS = [
   { value: "brush", label: "Brush Script", fontFamily: "'Brush Script MT', cursive" }
 ];
 
-export default function StyleControl({color, setColour, fontStyle, setFont}){
+export default function StyleControl({colour, setColour, fontStyle, setFont}){
     return (
         <div className="space-y-3 mt-4">
             {/* Colour Options */}
