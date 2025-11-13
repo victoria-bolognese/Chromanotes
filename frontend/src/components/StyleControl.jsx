@@ -29,7 +29,7 @@ export default function StyleControl({colour, setColour, fontStyle, setFont}){
                 <p className="text-sm mb-1 font-medium">Colour:</p>
                 <div className="flex flex-wrap gap-2">
                     {COLOURS.map((c) => (
-                        <button key={c} type="button" onClick={() => setColour(c)} className={`w-7 h-7 rounded-full border shadow-sm`}
+                        <button key={c} type="button" onClick={() => {setColour(c); console.log("Colour selected:", c);}} className={`w-7 h-7 rounded-full border shadow-sm`}
                         style={{
                             backgroundColor: c, outline: colour === c ? "2px solid #2563EB" : "none" //visual ring around colour selected
                         }}

@@ -30,13 +30,14 @@ function HomePage() {
         }
  
         try{ 
-            const { data: saved } = await api.post("/notes", {title, content, color, fontStyle});
-            console.log("Note added successfully", saved);
+            console.log("POST payload:", {title, content, color, fontStyle});
+            const {data: createdNote} = await api.post("/notes", {title, content, color, fontStyle});
+            console.log("Note added successfully, ", createdNote.color);
             setDisplayAddNoteForm(false);
-    } catch (error) {
-      console.error("Error adding note:", error);
-    }
-  };
+        } catch (error) {
+        console.error("Error adding note:", error);
+        }
+    };
 
 
     

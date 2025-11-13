@@ -35,7 +35,8 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteFo
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        onSubmit({title, content, color: colour, fontStyle });
+        console.log("Submitting note with colour:", colour);
+        onSubmit({title, content, pinned: false, color: colour, fontStyle });
     };
 
     const textStyle = {
