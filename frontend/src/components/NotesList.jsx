@@ -3,10 +3,13 @@ import React from "react";
 import { useState } from "react";
 import api from "../lib/axios";
 import toast from "react-hot-toast";
+
 import { TrashIcon } from "@heroicons/react/24/solid";
 import { RiPushpinFill } from "react-icons/ri";
 import { MdEdit } from "react-icons/md";
 import { RiUnpinFill } from "react-icons/ri";
+import { FaPlusCircle } from "react-icons/fa";
+
 
 //Show all notes
 export default function NotesList({showPinnedOnly, handleEdit}){
@@ -31,6 +34,7 @@ export default function NotesList({showPinnedOnly, handleEdit}){
             }
         });
     };
+    const [noteToEditTag, setNoteToEditTag] = useState(null);
     //Load notes
     useEffect(() => {
         const fetchNotes = async () => {
@@ -46,8 +50,30 @@ export default function NotesList({showPinnedOnly, handleEdit}){
         };
         fetchNotes();
     }, [sortOrder]);
+    
+
+    useEffect(() => {
+    const handleClick = (event) => {
+        // If click is NOT inside either the button that opens the tag menu
+        // or the tag menu itself, close it.
+        if (
+        !event.target.closest(".note-tag-button") &&
+        !event.target.closest(".note-tag-menu")
+        ) {
+        setNoteToEditTag(null);
+        }
+    };
+
+    window.addEventListener("click", handleClick);
+    return () => window.removeEventListener("click", handleClick);
+    }, []);
 
     const displayedNotes = showPinnedOnly ? notes.filter((note) => note.pinned) : notes;
+
+    const handleEditTag = (note) => {
+        console.log("Editing tag for note:", note);
+        setNoteToEditTag(note);
+    };
 
     //Delete note when user clicks delete button
     const handleDelete = async (noteId) => {
@@ -83,7 +109,7 @@ export default function NotesList({showPinnedOnly, handleEdit}){
             toast.error("Failed to update pin status");
         }
     }
-
+    
     //Loading
     if (loading){
         return <div className="text-center py-10">Loading notes...</div>;
@@ -144,6 +170,21 @@ export default function NotesList({showPinnedOnly, handleEdit}){
                                 <h3 className="card-title text-base">{note.title}</h3>
                                 <p className="text-sm whitespace-pre-wrap">{note.content}</p>
 
+                                <div className="relative flex justify-start mt-4 ">
+                                    <div className ="note-tag-button ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> Tag </div>
+                                    <button onClick={(e) => {e.stopPropagation(); handleEditTag(note)}}> <FaPlusCircle /> </button>
+                                    {noteToEditTag !== null && noteToEditTag._id === note._id && 
+                                        <div className="shadow note-tag-menu absolute top-full left-10 mt-2 z-50 w-50 bg-white dark:bg-neutral-800 border border-gray-300">
+                                            <div className ="note-tag-button inline-block ps-2 mt-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> Tag1 </div>
+                                            <div className ="note-tag-button inline-block ps-2 mt-2 mb-1 ml-2 mr-2 bg-green-200 rounded-full px-2 py-1"> Tag2 </div>
+                                            <div className ="block ml-3">
+                                                New Tag
+                                                <input type="text" className="border border-gray-300 rounded mb-2 px-2 py-1 w-40" placeholder="Enter tag name" />
+                                            </div>
+                                        </div>
+                                    }
+
+                                </div>
                                 <div className="flex justify-end mt-4">
                                     <button className="cursor-pointer mr-2" onClick={() => handleUpdatePin(note)}>
                                         {note.pinned ? <RiPushpinFill className="w-5 h-5 text-yellow-500" /> : <RiUnpinFill className="w-5 h-5 text-gray-400" />}
@@ -155,11 +196,13 @@ export default function NotesList({showPinnedOnly, handleEdit}){
                                         <TrashIcon className="w-5 h-5 text-red-600" />
                                     </button>
                                 </div>
+                                
+                            
                             </div>
                         </div>
-                    );
-                })}
+                ); })}
             </div>
         </div>
     );
 }
+

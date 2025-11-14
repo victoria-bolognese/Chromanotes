@@ -5,6 +5,7 @@ import NotesList from "../components/NotesList";
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import NoteForm from "../components/NoteForm";
+import EditTagsForm from "../components/EditTagsForm";
 
 import Note from "../../../backend/src/models/Note";
 
@@ -22,6 +23,11 @@ function HomePage() {
     // State to control whether to show only pinned notes
     const [showPinnedOnly, setShowPinnedOnly] = useState(false);
 
+    // State to control the edit tags form 
+    const [showEditTagsForm, setShowEditTagsForm] = useState(false);
+
+    const [tags, setTags] = useState([]);
+    
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
     const handleAddNoteFormSubmit = async ({title, content, color, fontStyle }) => {
         if(!title || !content) {
@@ -86,24 +92,24 @@ function HomePage() {
     return (
         <div>
             <Header onAddNote={handleAddNoteButtonClick} />
-            <Sidebar showPinnedOnly={showPinnedOnly} setShowPinnedOnly={setShowPinnedOnly} />
+            <Sidebar showPinnedOnly={showPinnedOnly} setShowPinnedOnly={setShowPinnedOnly} tags={tags} showEditTagsForm={showEditTagsForm} setShowEditTagsForm={setShowEditTagsForm} />
             {!displayAddNoteForm && !displayEditNoteForm &&
                 <div>
-
-                <NotesList showPinnedOnly={showPinnedOnly} handleEdit={handleEditNoteButtonClick} />
+                    <NotesList showPinnedOnly={showPinnedOnly} handleEdit={handleEditNoteButtonClick} />
+                    {showEditTagsForm && <EditTagsForm tags={tags} setTags={setTags} setShowEditTagsForm={setShowEditTagsForm} />}
 
                 </div>
             }
 
             {!displayAddNoteForm && displayEditNoteForm &&
-                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} noteColour={noteToEdit.color} noteFontFamily={noteToEdit.fontStyle} handleBackButton={handleNoteFormBackButton} />
+                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} noteColour={noteToEdit.color} noteFontFamily={noteToEdit.fontStyle} tags={tags} handleBackButton={handleNoteFormBackButton} />
             }
 
 
 
             {/* If displayAddNoteForm is true, show the NoteForm component */}
             {displayAddNoteForm && 
-                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} handleBackButton={handleNoteFormBackButton} />
+                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} tags={tags} handleBackButton={handleNoteFormBackButton} />
             }
 
             
