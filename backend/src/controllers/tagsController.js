@@ -1,6 +1,6 @@
 import Tag from "../models/Tag.js";
 import mongoose from "mongoose";
-
+import Note from "../models/Note.js";
 export async function getAllTags(_, res) {
   try {
     const tags = await Tag.find();
@@ -33,6 +33,10 @@ export async function deleteTag(req, res) {
     }
 
     const deletedTag = await Tag.findByIdAndDelete(id);
+    await Note.updateMany(
+      { tags: id },
+      { $pull: { tags: id } }
+    );
     if (!deletedTag) {
       return res.status(404).json({ message: "Tag not found" });
     }

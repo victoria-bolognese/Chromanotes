@@ -21,12 +21,16 @@ const getFontFamily = (fontValue) => {
 // whatever function you want to run when the form is submitted. 
 
 // noteTitle and noteContent are optional. If provided, they will be the initial value of the title and content input fields (say when editing a note)
-function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteFontFamily, tags, handleBackButton}) {
+function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, allTags, handleBackButton}) {
     const [title, setTitle] = useState(
         noteTitle === null ? "" : noteTitle
     );
     const [content, setContent] = useState(
         noteContent === null ? "" : noteContent
+    );
+
+    const [tags, setTags] = useState(
+        Array.isArray(noteTags) ? noteTags : []
     );
 
     //States for style
@@ -36,31 +40,38 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteFo
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("Submitting note with colour:", colour);
-        onSubmit({title, content, pinned: false, color: colour, fontStyle });
+        onSubmit({title, content, tags, color: colour, fontStyle });
     };
 
     const textStyle = {
         fontFamily: getFontFamily(fontStyle)
     };
 
+    const editTag = (tag) => {
+        setTags(prevTags =>
+            prevTags.some(t => t === tag._id)  
+            ? prevTags.filter(t => t !== tag._id)  
+            : [...prevTags, tag._id]                      
+        );
+    };
     return (
         <div className="min-h-[90vh] flex items-center">
-            <div className="md:w-106 mx-auto active:none" style={{backgroundColor: colour}}>
-                    <form className="grid" onSubmit={handleSubmit}>
+            <div className="relative md:w-106 mx-auto active:none" style={{backgroundColor: colour}}>
+                    <button className="absolute top-2 right-3 text-gray-400 text-2xl font-bold hover:text-black" id="closeModal" onClick={handleBackButton} >
+                        &times;
+                    </button>
+                    <form className="grid mt-6 mb-6" onSubmit={handleSubmit}>
                         <input className="outline-none" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} style={textStyle} />
                         <textarea className="outline-none" id="note-content" rows={5} cols={20} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)} style={textStyle}></textarea>
                         <StyleControl colour={colour} setColour={setColour} fontStyle={fontStyle} setFont={setFont}/>
-                        <div className="shadow note-tag-menu top-full left-10 mt-2 mb-10 z-50 bg-white dark:bg-neutral-800 border border-gray-300">
-                            <div className ="note-tag-button inline-block ps-2 mt-5 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> Tag1 </div>
-                            <div className ="note-tag-button inline-block ps-2 mt-2 mb-1 ml-2 mr-2 bg-green-200 rounded-full px-2 py-1"> Tag2 </div>
-                            <div className ="block ml-3">
-                                New Tag
-                                <input type="text" className="-5 border border-gray-300 rounded ml-6 mb-2 px-2 py-1 w-40" placeholder="Enter tag name" />
-                            </div>
+                        <div className="note-tag-menu top-full left-10 mt-2 mb-10 z-50">
+                            {allTags?.map(tag => (
+                                <button key={tag._id} className ={`note-tag-button border-2 ${tags.some(t => t === tag._id) ? 'border-black' : 'border-transparent'} box-border inline-block ps-2 mt-5 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1`} 
+                                onClick= {(e) => {e.preventDefault(); editTag(tag);}}>{tag.name}</button>
+                            ))}
                         </div>
                         <button className="bg-blue-400 mx-auto md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
                     </form>
-                    <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={handleBackButton} > Back </button>
             </div>
         </div>
     );

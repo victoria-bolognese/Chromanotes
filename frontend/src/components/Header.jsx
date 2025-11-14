@@ -1,5 +1,4 @@
-import React, {useState} from "react";
-import api from "../lib/axios";
+import React from "react";
 
 // Header component with title and Add Note button. Goes at the top of the page.
 

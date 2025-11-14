@@ -98,16 +98,18 @@ export async function getNotesByTag(req, res) {
 
 export async function addTagToNote(req, res) {
   try {
-    const { noteId, tagId } = req.params;
+    const {id} = req.params;
+    const { tagId } = req.body;
+        console.log("noteId:", id, "tagId:", tagId); // 🔍 check values
 
     if (
-      !mongoose.Types.ObjectId.isValid(noteId) ||
+      !mongoose.Types.ObjectId.isValid(id) ||
       !mongoose.Types.ObjectId.isValid(tagId)
     ) {
       return res.status(400).json({ message: "Invalid note ID or tag ID" });
     }
 
-    const note = await Note.findById(noteId);
+    const note = await Note.findById(id);
     if (!note) {
       return res.status(404).json({ message: "Note not found" });
     }
@@ -126,16 +128,16 @@ export async function addTagToNote(req, res) {
 
 export async function removeTagFromNote(req, res) {
   try {
-    const { noteId, tagId } = req.params;
+    const { id, tagId } = req.params;
 
     if (
-      !mongoose.Types.ObjectId.isValid(noteId) ||
-      !mongoose.Types.ObjectId.isValiud(tagId)
+      !mongoose.Types.ObjectId.isValid(id) ||
+      !mongoose.Types.ObjectId.isValid(tagId)
     ) {
       return res.status(400).json({ message: "Invalid note ID or tag ID" });
     }
 
-    const note = await Note.findById(noteId);
+    const note = await Note.findById(id);
     if (!note) {
       return res.status(404).json({ message: "Note not found" });
     }
