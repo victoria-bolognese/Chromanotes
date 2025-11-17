@@ -1,52 +1,172 @@
-server.js
+1. server.js
 Purpose:
-This is the entry point of the backend. It initializes the Express server, configures middleware, connects to MongoDB, and mounts the API routes.
-Main Responsibilities:
-Initialize and configure the Express app.
-Apply middleware for JSON parsing and CORS.
-Mount routes for /api/notes.
-Connect to MongoDB using the connectDB() function.
-Start the backend server on the designated port (default = 5001).
-Behaviour Summary:
-Once executed, the server listens for HTTP requests from the frontend (React app) and forwards them to the appropriate route handlers.
+Initializes the Express server
+Adds middleware
+Connects to MongoDB
+Registers all API routes
 
-config/db.js
-Purpose:
-Handles connection between the backend and the MongoDB database using Mongoose.
-Main Responsibilities:
-Establish a connection to the MongoDB database.
-Log successful or failed connections.
-Exit the process if a connection error occurs.
-Behaviour Summary:
-This file ensures the backend is connected to MongoDB before handling API requests. It also ensures the app terminates gracefully on connection failure.
+Key Responsibilities:
+Configures CORS for frontend communication
+Parses JSON bodies
+Mounts notes and tags routes
+Starts backend server on port 5001
 
-models/Note.js
-Purpose:
-Defines the data model (schema) for the Note collection in MongoDB using Mongoose.
-Main Responsibilities:
-Represent a “Note” as a document in MongoDB.
-Enforce field structure and validation (title, content).
-Enable automatic timestamps (createdAt, updatedAt).
-Behaviour Summary:
-This file defines how each note is structured in the database, ensuring consistency and validation before saving or updating.
+Notable Sprint 2 Update:
+Added support for new routes
+/api/tags
+New PATCH, POST, DELETE tag/pin routes in notes
 
-routes/notesRoutes.js
-Purpose:
-Defines all API endpoints for the Note resource.
-Each endpoint is linked to a controller function that executes the logic.
-Main Responsibilities:
-Define RESTful routes for GET, POST, PUT, and DELETE.
-Pass requests to the appropriate controller functions.
-Behaviour Summary:
-This file acts as a routing layer between HTTP requests and business logic. It keeps the routes organized and decoupled from the main server logic.
 
-controllers/notesController.js
+
+2. routes/notesRoutes.js
 Purpose:
-Implements the business logic for all note-related operations — reading, creating, updating, and deleting notes.
-Main Responsibilities:
-Handle incoming requests from notesRoutes.js.
-Interact with the Note model to perform CRUD operations.
-Send back appropriate HTTP responses and status codes.
-Handle errors and invalid inputs gracefully.
-Behaviour Summary:
-This controller acts as the business logic layer of the backend. It keeps the code modular and easy to maintain, separating logic from routing.
+Defines all REST API endpoints related to Notes.
+
+Endpoints:
+Method	- Route	- Description
+GET	- /	- Get all notes
+GET	- /pinned	- Get all pinned notes
+GET	- /tag/:tagId	- Get notes filtered by tag
+POST - /	- Create a new note
+PUT	- /:id	- Update a note
+DELETE	- /:id	- Delete a note
+POST	- /:id/tags	- Assign a tag to a note
+DELETE	- /:id/tags/:tagId	- Remove a tag from a note
+PATCH	- /:id/pin	- Toggle a note’s pinned status
+
+Sprint 2 Feature Routes:
+PATCH /:id/pin
+POST /:id/tags
+DELETE /:id/tags/:tagId
+GET /pinned
+
+
+
+3. routes/tagsRoutes.js
+Purpose:
+Handles tag CRUD operations.
+
+Endpoints:
+Method	- Route	- Description
+GET	- /	- Get all tags
+POST	- /	- Create a new tag
+DELETE	- /:id	Delete tag + automatically remove it from notes
+
+Sprint 2 Feature
+All routes in this file are new for Sprint 2.
+
+
+
+4. models/Note.js
+Purpose:
+Defines the Note MongoDB schema using Mongoose.
+
+Fields
+Field	- Type	- Description
+title	- String	- Required
+content	- String	- Required
+tags	- [ObjectId]	- References Tag model
+pinned	- Boolean	- Used for pinning
+color	- String	- Note background color
+fontStyle	- String	- Font styling
+fontSize	- Number	- Font size
+timestamps	- Auto	- Created/Updated times
+
+Sprint 2 Additions:
+Tag reference array
+Pinned boolean
+Styling fields (color, fontStyle, fontSize)
+
+
+
+5. models/Tag.js
+Purpose:
+Defines the Tag schema.
+
+Fields:
+Field	- Type	- Description
+name	- String	- Unique tag name
+
+Sprint 2:
+This entire model was added in Sprint 2.
+
+
+
+6. controllers/notesController.js
+Purpose:
+Handles business logic for all note operations.
+
+getAllNotes()
+Returns all notes.
+
+getAllPinnedNotes() — New
+Returns notes where { pinned: true }.
+
+createNote()
+Creates a new note with optional styling fields.
+
+deleteNote()
+Deletes a note and validates the ObjectId.
+
+updateNote()
+Updates:
+title
+content
+color
+fontStyle
+fontSize
+
+getNotesByTag(tagId)
+Finds all notes containing a specific tag.
+
+addTagToNote()
+Adds a tag to a note’s tags array if not already included.
+Validates:
+Note ID
+Tag ID
+
+removeTagFromNote()
+Removes a tag from a note’s tag list.
+
+togglePinNote()
+Toggles a note's pinned status.
+
+
+
+7. controllers/tagsController.js
+Purpose:
+Business logic for all tag operations.
+
+getAllTags()
+Returns all tags.
+
+createTag()
+Creates a new tag.
+
+deleteTag()
+Deletes a tag
+Removes the tag from all notes that reference it
+
+
+
+8. config/db.js
+Purpose:
+Handles MongoDB connection.
+
+Behavior:
+Connects using MONGO_URI
+Exits the process on connection failure
+
+
+
+Summary of Sprint 2 Additions
+Tag management system:
+New Tag model
+New tag routes
+Ability to assign or remove tags on notes
+Fetch notes by tag
+Cascade removal of tag references on tag deletion
+
+Pinning system:
+Ability to pin/unpin notes
+Fetch pinned notes
