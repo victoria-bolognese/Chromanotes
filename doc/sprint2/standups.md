@@ -17,6 +17,30 @@ Commit to next: Sprint 3 planning
 ETA: 5 days
 Blockers: Not understanding backend code before designing frontend
 
+[November 7, 2025] - Sprint 2 Standup #1 - Ravneet  
+Worked on: Updating the note schema to support the pinning of notes, method to toggle a note's pinned status, method to fetch all currently pinned notes, and updating note routes  
+Commit to next: The implementation of a Tag object and how it will interact with the Note object  
+Estimated time of arrival (ETA): 3  
+Blockers: None  
+
+[November 9, 2025] - Sprint 2 Standup #2 - Ravneet  
+Worked on: Developing the schema for a Tag object, updating the Note object schema to associate with tags, adding a file to maintain the routes associated with tags, adding a file to contain the methods related to tags, adding a method to fetch all tags  
+Commit to next: Work on expanding the tags controller file  
+ETA: 2  
+Blockers: None  
+
+[November 11, 2025] - Sprint 2 Standup #3 - Ravneet  
+Worked on: Expanding the tags controller file by adding methods to create/delete tags, updated the tags router with the newly added tag methods  
+Commit to next: Work on methods to allow the Note object to interact with the Tag object  
+ETA: 2  
+Blockers: None  
+
+[November 12, 2025] - Sprint 2 Standup #4 - Ravneet  
+Worked on: Expanding the notes controller file by the addition of methods to add/remove tags from a note, updating the notes routes file with the newly implemented methods  
+Commit to next:  
+ETA:  
+Blockers: None  
+
 [2025-11-11] - Sprint 2 Standup #1 - Araz   
 Worked on: Note.js & notesController.js, added backend to be able to choose colors for notes  
 Commit to next:  Develop the backend for writing in different fontstyles and sizes for notes  
