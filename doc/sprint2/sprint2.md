@@ -1,7 +1,7 @@
 ## Sprint Goal:
 Implement the ability to add tags to notes, sort them into folders, colour code them, pin them, and write them in different fonts and styles
 
-## Team Capacity: 23 Hours
+## Team Capacity: 30 Hours
 
 ## Sprint 2 User Stories:
 - US05: As a user, I want to be able to organize my notes into folders or categories so I can keep related ideas together
