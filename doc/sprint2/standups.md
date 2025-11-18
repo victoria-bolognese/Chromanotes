@@ -51,7 +51,14 @@ Blockers: Was having an error with github and not able to push my work due to me
 Worked on: Note.js & notesController.js, added backend to be able to write in different fontstyles and sizes   
 Commit to next:  Completing my documentations & working on schedule.pdf   
 ETA: One day   
-Blockers: Continued having trouble with github but figured it out and was able to push my work   
+Blockers: Continued having trouble with github but figured it out and was able to push my work  
+
+[2025-11-16] - Sprint 2 Standup #3 - Araz   
+Worked on: Worked on schedule.pdf    
+Commit to next:  Completing my documentations  
+ETA: One day   
+Blockers: None 
+
 
 [2025-11-10] - Sprint 2 Standup #1 - Victoria
 Worked on: Implementing frontend UI for selecting custom colours and fonts in NoteForm.jsx and StyleControl.jsx. 
