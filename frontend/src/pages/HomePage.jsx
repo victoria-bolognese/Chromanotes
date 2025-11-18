@@ -102,12 +102,12 @@ function HomePage() {
     }, [sortOrder]);
     
     // Determine which notes to show
-        var displayedNotes = notes;
+        var filteredNotes = notes;
         if(showPinnedOnly) {
-            displayedNotes = notes.filter((note) => note.pinned);
+            filteredNotes = notes.filter((note) => note.pinned);
         }
         else if (showTagOnly) {
-            displayedNotes = notes.filter((note) => note.tags && note.tags.includes(showTagOnly));
+            filteredNotes = notes.filter((note) => note.tags && note.tags.includes(showTagOnly));
         }
 
     {/* useEffect(() => {
@@ -193,7 +193,8 @@ function HomePage() {
                 await api.post(`/notes/${createdNote._id}/tags`, {tagId: tag});
                 console.log(`Tag ${tag} added to note ${createdNote._id}`);
             }
-            setNotes((prev) => [...prev, createdNote]);
+            const updatedWithTags = { ...createdNote, tags };
+            setNotes((prev) => [...prev, updatedWithTags]);
             setShowAddNoteForm(false);
         } catch (error) {
         console.error("Error adding note:", error);
@@ -270,7 +271,7 @@ function HomePage() {
 
             {!showAddNoteForm && !showEditNoteForm &&
                 <div>
-                    <NotesList displayedNotes={displayedNotes} loading={loading} handleDelete={handleDelete} handleUpdatePin={handleUpdatePin} setSortOrder={setSortOrder} tags={tags} showPinnedOnly={showPinnedOnly} showTagOnly ={showTagOnly} handleEdit={handleEditNoteButtonClick} />
+                    <NotesList filteredNotes={filteredNotes} loading={loading} handleDelete={handleDelete} handleUpdatePin={handleUpdatePin} setSortOrder={setSortOrder} tags={tags} showPinnedOnly={showPinnedOnly} showTagOnly ={showTagOnly} handleEdit={handleEditNoteButtonClick} />
                     {showEditTagsForm && <EditTagsForm tags={tags} addTag={addTag} setShowEditTagsForm={setShowEditTagsForm} removeTag={removeTag} />}
 
                 </div>
