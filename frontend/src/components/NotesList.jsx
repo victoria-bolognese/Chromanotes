@@ -9,15 +9,17 @@ import { FaPlusCircle } from "react-icons/fa";
 
 
 //Show all notes
-export default function NotesList({displayedNotes, loading, handleDelete, handleUpdatePin, setSortOrder, tags, showPinnedOnly, showTagOnly, handleEdit}){
+export default function NotesList({filteredNotes, loading, handleDelete, handleUpdatePin, setSortOrder, tags, showPinnedOnly, showTagOnly, handleEdit}){
 
+    const [searchTerm, setSearchTerm] = useState("");
+    
     //Loading
     if (loading){
         return <div className="text-center py-10">Loading notes...</div>;
     }
 
     //No notes
-    if (displayedNotes.length === 0){
+    if (filteredNotes.length === 0){
         return (
             <div className="text-center py-10 text-gray-500">
                 No notes found.
@@ -25,19 +27,26 @@ export default function NotesList({displayedNotes, loading, handleDelete, handle
         );
     }
 
+    const displayedNotes = filteredNotes.filter(note => {
+        return note.content.toLowerCase().includes(searchTerm.toLowerCase()) || note.title.toLowerCase().includes(searchTerm.toLowerCase());
+    });
+
     //Show all notes
     return (
-        <div>
-            <div className="mt-2 mb-2 flex-row-reverse flex">
-                <div className="bg-gray-200 p-2 relative group mr-8 inline-block">
-                    <div className="cursor-pointer w-40 text-center">
-                        Sort Notes
-                    </div>
-                    <div className="absolute top-full left-0 hidden group-hover:block bg-gray-200 min-w-[100px] shadow-lg p-3 z-10">
-                        <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("createdEarliest")}>Date Created (Earliest)</button>
-                        <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("createdLatest")}>Date Created (Latest)</button>
-                        <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("modifiedEarliest")}>Date Modified (Earliest)</button>
-                        <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("modifiedLatest")}>Date Modified (Latest)</button>
+        <div >
+            <div className="ml-50 flex items-center justify-end relative">
+                <input type="text" value={searchTerm} className="w-150 border-2 border-gray-400 rounded-full p-2 absolute left-1/2 transform -translate-x-1/2" placeholder="Search" onChange={(e) => setSearchTerm(e.target.value)}/>
+                <div className="mt-2 mb-2 flex-row-reverse flex">
+                    <div className="bg-gray-200 p-2 relative group mr-8 inline-block">
+                        <div className="cursor-pointer w-40 text-center">
+                            Sort Notes
+                        </div>
+                        <div className="absolute top-full left-0 hidden group-hover:block bg-gray-200 min-w-[100px] shadow-lg p-3 z-10">
+                            <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("createdEarliest")}>Date Created (Earliest)</button>
+                            <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("createdLatest")}>Date Created (Latest)</button>
+                            <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("modifiedEarliest")}>Date Modified (Earliest)</button>
+                            <button className="bg-white m-1 cursor-pointer" onClick={() => setSortOrder("modifiedLatest")}>Date Modified (Latest)</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -67,9 +76,9 @@ export default function NotesList({displayedNotes, loading, handleDelete, handle
                         <div key={id} className="min-h-30 card shadow relative" style={{backgroundColor: bg}}> 
                             <div className="card-body flex flex-col justify-between" style={fontStyle}> 
                                 <h3 className="card-title text-base">{note.title}</h3>
-                                <p className="text-sm whitespace-pre-wrap">{note.content}</p>
+                                <p className="text-sm mb-10 whitespace-pre-wrap break-words">{note.content}</p>
 
-                                <div className="relative flex justify-start mt-4">
+                                <div className="absolute bottom-0 flex justify-start mt-4">
                                     {note.tags.map(tag => <div className ="note-tag-button ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> {tags.find(t => t._id === tag)?.name} </div>)}
 
                                     {/* not implemented yet */}
