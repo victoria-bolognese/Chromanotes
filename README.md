@@ -43,6 +43,23 @@ Responsive layout using Tailwind CSS
 Axios instance for backend API calls  
 Routing handled via react-router  
 
+## 🧠 Sprint 2 Summary
+New additions this sprint:  
+Tag system: create, delete, and assign tags to notes  
+Filter notes by tag in the sidebar  
+Pin/unpin notes and filter to show only pinned notes  
+
+New Note Model properties:  
+pinned (Boolean)  
+tags (Array of Tag ObjectIds)  
+color (custom note background)  
+fontStyle (custom font)  
+fontSize (custom text size)  
+
+Tag model & controller added  
+Endpoints for tag assignment/removal  
+UI updates to reflect tagging, filtering, and pinning features  
+
 ## 🧩 Tech Stack  
 Layer	- Technology  
 Frontend - React (Vite)  
@@ -98,30 +115,51 @@ Frontend runs at http://localhost:5173
 ### Server (server.js)
 Sets up Express server  
 Connects to MongoDB  
-Handles routes under /api/notes  
+Handles routes under /api/notes and /api/tags
 Enables JSON parsing and CORS  
 
-### Routes (notesRoutes.js)
+### Routes  
+(notesRoutes.js)
 Defines endpoints:  
 Method - Endpoint	- Description  
 GET	- /api/notes - Fetch all notes  
 POST	- /api/notes	- Create a new note  
 PUT	- /api/notes/:id	- Update an existing note  
 DELETE	- /api/notes/:id	- Delete a note  
+GET	- /api/notes/tag/:tagId	- Get notes by tag  
+POST	- /api/notes/:id/tags	- Add tag to note  
+DELETE	- /api/notes/:id/tags/:tagId	- Remove tag from note  
+PATCH	- /api/notes/:id/pin	- Toggle pinned status  
+GET	- /api/notes/pinned	- Get all pinned notes  
 
-### Controller (notesController.js)
-Implements CRUD logic using Mongoose. Handles errors and validation gracefully.  
+(tagsRoutes.js)  
+Defines endpoints:  
+Method - Endpoint	- Description  
+GET	- /api/tags	- Fetch all tags  
+POST	- /api/tags	- Create a new tag  
+DELETE	- /api/tags/:id	- Delete tag (auto‑removed from notes)  
 
 ## 🖥️ Frontend Overview
-### Components
-NotesList.jsx — Displays all notes, handles deletions and error states  
-HomePage.jsx — Main container handling note creation and editing forms  
-NoteForm (inside HomePage) — Used for adding or editing notes  
-App.jsx & main.jsx — Root setup for routing and rendering  
+### Key Components
+HomePage.jsx — Main controller for notes, tags, filters, forms  
+NotesList.jsx — Displays notes, manages delete & pin UI  
+NoteForm.jsx — Create/edit notes with color, font, and tag options  
+Sidebar.jsx — Displays tags & filtering options  
+EditTagsForm.jsx — Add/delete tags  
+Header.jsx — Sorting & UI controls  
 
-### API Integration
-All API requests handled through an Axios instance (/lib/axios.js)  
-Notes data dynamically rendered and updated without page refresh  
+New Frontend Features (Sprint 2)  
+Toggle pinned notes  
+Filter by tag  
+Tag creation & deletion  
+Apply custom colors and font styles per note  
+Sorting options (created/modified ascending/descending)  
+Improved state management for tag/note syncing  
+
+API Integration  
+All requests handled via Axios instance in /lib/axios.js  
+Notes update dynamically without page refresh  
+Optimistic UI updates for deleting notes & removing tags  
 
 ## 🤝 Contribution
 
