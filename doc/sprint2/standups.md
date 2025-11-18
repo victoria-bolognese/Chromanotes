@@ -37,8 +37,8 @@ Blockers: None
 
 [November 12, 2025] - Sprint 2 Standup #4 - Ravneet  
 Worked on: Expanding the notes controller file by the addition of methods to add/remove tags from a note, updating the notes routes file with the newly implemented methods  
-Commit to next:  
-ETA:  
+Commit to next: Customizing the homepage with background themes.  
+ETA: 2  
 Blockers: None  
 
 [2025-11-11] - Sprint 2 Standup #1 - Araz   
