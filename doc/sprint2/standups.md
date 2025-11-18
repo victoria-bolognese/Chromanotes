@@ -60,20 +60,20 @@ ETA: One day
 Blockers: None 
 
 
-[2025-11-10] - Sprint 2 Standup #1 - Victoria
-Worked on: Implementing frontend UI for selecting custom colours and fonts in NoteForm.jsx and StyleControl.jsx. 
-Commit to next: Adding selected colours & fonts into NotesList.jsx so that it displays correctly after saving.
-ETA: 2 days
-Blockers: Unable to test with backend and ensure that it would properly store fields.
+[2025-11-10] - Sprint 2 Standup #1 - Victoria    
+Worked on: Implementing frontend UI for selecting custom colours and fonts in NoteForm.jsx and StyleControl.jsx.    
+Commit to next: Adding selected colours & fonts into NotesList.jsx so that it displays correctly after saving.    
+ETA: 2 days    
+Blockers: Unable to test with backend and ensure that it would properly store fields.    
 
-[2025-11-12] - Sprint 2 Standup #2 - Victoria
-Worked on: Ensuring that NoteForm updates the style of content and title while creating/editing the note. 
-Commit to next: Ensuring the styles properly sync with the backend.
-ETA: 1 day
-Blockers: Confusion with inconsistent naming (colour vs color), which causes temporary bugs.
+[2025-11-12] - Sprint 2 Standup #2 - Victoria  
+Worked on: Ensuring that NoteForm updates the style of content and title while creating/editing the note.   
+Commit to next: Ensuring the styles properly sync with the backend.  
+ETA: 1 day  
+Blockers: Confusion with inconsistent naming (colour vs color), which causes temporary bugs.  
 
-[2025-11-13] - Sprint 2 Standup #3 - Victoria
-Worked on: Corrected all inconsistent naming to align with the backend. 
-Commit to next: Completing documentation and planning for Sprint 3.
-ETA: 3 days
-Blockers: n/a
+[2025-11-13] - Sprint 2 Standup #3 - Victoria  
+Worked on: Corrected all inconsistent naming to align with the backend.   
+Commit to next: Completing documentation and planning for Sprint 3.  
+ETA: 3 days  
+Blockers: n/a  
