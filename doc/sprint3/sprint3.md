@@ -1,5 +1,5 @@
 ## Sprint Goal:
-
+Continue adding features to ChromaNotes to make the user experience even better
 
 ## Sprint 3 User Stories:
 - US10: As a user, I want to customize the background theme such as making it light, dark, or pastel so that the app matches my mood.
