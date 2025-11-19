@@ -9,6 +9,7 @@ import {
   removeTagFromNote,
   togglePinNote,
   getAllPinnedNotes,
+  exportNote,
 } from "../controllers/notesController.js";
 
 const router = express.Router();
@@ -22,5 +23,6 @@ router.post("/:id/tags", addTagToNote);
 router.delete("/:id/tags/:tagId", removeTagFromNote);
 router.patch("/:id/pin", togglePinNote);
 router.get("/pinned", getAllPinnedNotes);
+router.get("/:id/export", exportNote);
 
 export default router;
