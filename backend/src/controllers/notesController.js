@@ -1,5 +1,7 @@
 import Note from "../models/Note.js";
 import mongoose from "mongoose";
+import PDFDocument from "pdfkit";
+import { Readable } from "stream";
 
 export async function getAllNotes(_, res) {
   try {
@@ -173,5 +175,76 @@ export async function togglePinNote(req, res) {
   } catch (error) {
     console.error("Error in togglePinNote controller", error);
     res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+export async function exportNote(req, res) {
+  try {
+    const { id } = req.params;
+    const { type } = req.query; // "pdf" or "txt"
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "Invalid note ID"});
+    }
+
+    const note = await Note.findById(id);
+    if (!note) {
+      return res.status(404).json({ message: "Note not found"});
+    }
+
+    if (note.images && note.images.length > 0) {
+    // logic to embed them into the PDF
+    }
+
+    // export as text .txt
+    if (type === "txt") {
+      const textData =
+      `Title: ${note.title}\n\n` +
+      `Content: \n${note.content}\n\n` +
+      `Color: ${note.color}\nFont Style: ${note.fontStyle}\nFont Size: ${note.fontSize}\n` + 
+      `Created: ${note.createdAt}\nUpdated: ${note.updatedAt}`;
+
+      res.setHeader("Content-Type", "text/plain");
+      res.setHeader("Content-Disposition", `attachment; filename="${note.title}.txt"`);
+      return res.send(textData);
+    }
+
+    // export as PDF .pdf
+    if (type == "pdf") {
+      const doc = new PDFDocument();
+
+      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader("Content-Disposition", `attachment; filename="${note.title}.pdf"`);
+
+      doc.pipe(res);
+      
+      doc.fontSize(20).text(note.title, {underline: true});
+      doc.moveDown();
+
+      doc.fontSize(12).text(`Color: ${note.color}`);
+      doc.text(`Font Style: ${note.fontStyle}`);
+      doc.text(`Font Size: ${note.fontSize}`);
+      doc.moveDown();
+
+      doc.fontSize(14).text("Content:");
+      doc.fontSize(12).text(note.content);
+      doc.moveDown();
+
+      doc.fontSize(10).text(`Created: ${note.createdAt}`);
+      doc.text(`Last Modified: ${note.updatedAt}`);
+
+      doc.end();
+
+      return;
+    }
+
+    // if type is missing
+    return res.status(400).json({
+      message: "Missing export type. Use ?type=pdf or ?type=txt"
+    });
+
+  } catch (error) {
+    console.error("Error in exportNote controller", error);
+    res.status(500).json({ message: "Internal server error"});
   }
 }
