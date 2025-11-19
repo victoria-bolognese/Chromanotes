@@ -6,10 +6,11 @@ import { RiPushpinFill } from "react-icons/ri";
 import { MdEdit } from "react-icons/md";
 import { RiUnpinFill } from "react-icons/ri";
 import { FaPlusCircle } from "react-icons/fa";
+import { BiExport } from "react-icons/bi";
 
 
 //Show all notes
-export default function NotesList({filteredNotes, loading, handleDelete, handleUpdatePin, setSortOrder, tags, showPinnedOnly, showTagOnly, handleEdit}){
+export default function NotesList({filteredNotes, loading, handleDelete, handleUpdatePin, handleExport, setSortOrder, tags, showPinnedOnly, showTagOnly, handleEdit}){
 
     const [searchTerm, setSearchTerm] = useState("");
     
@@ -103,6 +104,9 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                                     </button>
                                     <button  className="cursor-pointer mr-2" onClick={() => handleDelete(id)}>
                                         <TrashIcon className="w-5 h-5 text-red-600" />
+                                    </button>
+                                    <button className="cursor-pointer mr-2" onClick={() => handleExport(note)}>
+                                        <BiExport className="w-5 h-5"/>
                                     </button>
                                 </div>
                             </div>

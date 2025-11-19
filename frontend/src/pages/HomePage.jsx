@@ -7,16 +7,20 @@ import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import NoteForm from "../components/NoteForm";
 import EditTagsForm from "../components/EditTagsForm";
-
+import ExportForm from "../components/ExportForm";
 
 function HomePage() {
 
     // States to control whether to show the NoteForm component for adding or editing a note
     const [showAddNoteForm, setShowAddNoteForm] = useState(false);
     const [showEditNoteForm, setShowEditNoteForm] = useState(false);
+    const [showExportForm, setShowExportForm] = useState(false);
 
     // State to hold the current note being edited, null if no note is being edited
     const [noteToEdit, setNoteToEdit] = useState(null);
+
+    // State to hold the note being exported
+    const [noteToExport, setNoteToExport] = useState(null);
 
     // States to control which notes are shown
     const [showPinnedOnly, setShowPinnedOnly] = useState(false);
@@ -237,7 +241,15 @@ function HomePage() {
         } catch (error) {
           console.error("Error editing note:", error);
       }
-  };
+  };    
+    
+    const handleExportFormSubmit = async(fileType) => {
+        try{
+            setShowExportForm(false);
+            setNoteToExport(null);
+        }
+        catch{}
+    };
 
     // When the Add Note button is clicked, show the NoteForm component
     const handleAddNoteButtonClick = () => {
@@ -251,7 +263,6 @@ function HomePage() {
         console.log("Edit Note button clicked");
         setShowEditNoteForm(true);
         setShowAddNoteForm(false);
-
         setNoteToEdit(note);
     };
 
@@ -263,6 +274,11 @@ function HomePage() {
         setShowEditTagsForm(false);
     };
 
+    const handleExport = (note) => {
+        console.log("Export Note button clicked for note: " + note._id);
+        setNoteToExport(note);
+        setShowExportForm(true);
+    }
     return (
         <div>
             <Header onAddNote={handleAddNoteButtonClick} />
@@ -271,9 +287,9 @@ function HomePage() {
 
             {!showAddNoteForm && !showEditNoteForm &&
                 <div>
-                    <NotesList filteredNotes={filteredNotes} loading={loading} handleDelete={handleDelete} handleUpdatePin={handleUpdatePin} setSortOrder={setSortOrder} tags={tags} showPinnedOnly={showPinnedOnly} showTagOnly ={showTagOnly} handleEdit={handleEditNoteButtonClick} />
+                    <NotesList filteredNotes={filteredNotes} loading={loading} handleDelete={handleDelete} handleUpdatePin={handleUpdatePin} handleExport={handleExport} setSortOrder={setSortOrder} tags={tags} showPinnedOnly={showPinnedOnly} showTagOnly ={showTagOnly} handleEdit={handleEditNoteButtonClick} />
                     {showEditTagsForm && <EditTagsForm tags={tags} addTag={addTag} setShowEditTagsForm={setShowEditTagsForm} removeTag={removeTag} />}
-
+                    {showExportForm && <ExportForm note={noteToExport} setShowExportForm={setShowExportForm} handleExportFormSubmit={handleExportFormSubmit}/>}
                 </div>
             }
 
