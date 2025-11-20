@@ -247,8 +247,11 @@ function HomePage() {
         try{
             setShowExportForm(false);
             setNoteToExport(null);
+            window.open(`http://localhost:5001/api/notes/${noteToExport._id}/export?type=${fileType}`, "_blank");
         }
-        catch{}
+        catch(error){
+            console.log("Error exporting note", noteToExport, error);
+        }
     };
 
     // When the Add Note button is clicked, show the NoteForm component
