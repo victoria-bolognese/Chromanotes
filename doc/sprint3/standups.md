@@ -9,3 +9,9 @@ Worked on: Note.js & notesController.js, added backend to be able to export note
 Commit to next: Develop the backend to be able to insert images into notes   
 ETA: 2 days   
 Blockers: None
+
+[2025-11-20] - Sprint 3 Standup #2 - Giuseppe
+Worked on: NotesList.jsx, ExportForm.jsx, HomePage.jsx, added buttons to be able to export notes
+Commit to next: Develop frontend for adding images to notes
+ETA: 5 days
+Blockers: None
