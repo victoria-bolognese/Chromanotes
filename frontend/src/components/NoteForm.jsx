@@ -29,6 +29,8 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
         noteContent === null ? "" : noteContent
     );
 
+    const [selectedFile, setSelectedFile] = useState(null);
+
     const [tags, setTags] = useState(
         Array.isArray(noteTags) ? noteTags : []
     );
@@ -40,9 +42,13 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("Submitting note with colour:", colour);
-        onSubmit({title, content, tags, color: colour, fontStyle });
+        onSubmit({title, content, tags, color: colour, fontStyle, selectedFile});
     };
 
+    const handleFileSelect = (e) => {
+        const file = e.target.files[0];
+        setSelectedFile(file);
+    };
     const textStyle = {
         fontFamily: getFontFamily(fontStyle)
     };
@@ -56,7 +62,7 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
     };
     return (
         <div className="min-h-[90vh] flex items-center">
-            <div className="relative md:w-106 mx-auto active:none" style={{backgroundColor: colour}}>
+            <div className="relative pl-5 pr-5 md:w-106 mx-auto active:none" style={{backgroundColor: colour}}>
                     <button className="absolute top-2 right-3 text-gray-400 text-2xl font-bold hover:text-black" id="closeModal" onClick={handleBackButton} >
                         &times;
                     </button>
@@ -64,13 +70,16 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
                         <input className="outline-none" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} style={textStyle} />
                         <textarea className="outline-none" id="note-content" rows={5} cols={20} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)} style={textStyle}></textarea>
                         <StyleControl colour={colour} setColour={setColour} fontStyle={fontStyle} setFont={setFont}/>
-                        <div className="note-tag-menu top-full left-10 mt-2 mb-10 z-50">
+                        <div className="note-tag-menu top-full mr-2 mt-2 mb-4 z-50">
                             {allTags?.map(tag => (
-                                <button key={tag._id} className ={`note-tag-button border-2 ${tags.some(t => t === tag._id) ? 'border-black' : 'border-transparent'} box-border inline-block ps-2 mt-5 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1`} 
+                                <button key={tag._id} className ={`note-tag-button border-2 ${tags.some(t => t === tag._id) ? 'border-black' : 'border-transparent'} box-border inline-block ps-2 mt-5 mb-1 mr-2 bg-blue-200 rounded-full px-2 py-1`} 
                                 onClick= {(e) => {e.preventDefault(); editTag(tag);}}>{tag.name}</button>
                             ))}
                         </div>
-                        <button className="bg-blue-400 mx-auto md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
+                        <label className="text-center bg-blue-400 inline-block md:w-30 border-2 rounded-full font-medium mt-4 mb-2" htmlFor="note-image">Attach Image</label>
+                        <input className="hidden" id="note-image" type="file" accept="image/*" onChange={(e) => handleFileSelect(e)} />
+                        <span> {selectedFile ? selectedFile.name : "No file chosen"}</span>
+                        <button className="bg-blue-400 mx-auto mt-10 md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
                     </form>
             </div>
         </div>
