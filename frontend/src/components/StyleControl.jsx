@@ -21,7 +21,7 @@ const FONTS = [
   { value: "brush", label: "Brush Script", fontFamily: "'Brush Script MT', cursive" }
 ];
 
-export default function StyleControl({colour, setColour, fontStyle, setFont}){
+export default function StyleControl({colour, setColour, fontStyle, setFont, fontSize, setFontSize}){
     return (
         <div className="space-y-3 mt-4">
             {/* Colour Options */}
@@ -47,6 +47,12 @@ export default function StyleControl({colour, setColour, fontStyle, setFont}){
                         <option key={font.value} value={font.value}>{font.label}</option>
                     ))}
                 </select>
+            </div>
+
+            {/* Font Size Selector */}
+            <div>
+                <p className="text-sm mb-1 font-medium">Font Size (px):</p>
+                <input type="number" min="8" max="48" value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))} className="input input-bordered input-sm w-full max-w-xs"/>
             </div>
         </div>
     );

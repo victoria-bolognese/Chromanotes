@@ -23,8 +23,8 @@ export async function getAllPinnedNotes(_, res) {
 
 export async function createNote(req, res) {
     try {
-    const { title, content, color, fontStyle} = req.body;
-    const note = new Note({title, content, color, fontStyle});
+    const { title, content, color, fontStyle, fontSize} = req.body;
+    const note = new Note({title, content, color, fontStyle, fontSize,});
     const saved = await note.save();
     console.log("Saved note:", saved);
         const savedNote = await note.save();

@@ -21,7 +21,7 @@ const getFontFamily = (fontValue) => {
 // whatever function you want to run when the form is submitted. 
 
 // noteTitle and noteContent are optional. If provided, they will be the initial value of the title and content input fields (say when editing a note)
-function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, allTags, handleBackButton}) {
+function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, noteFontSize, allTags, handleBackButton}) {
     const [title, setTitle] = useState(
         noteTitle === null ? "" : noteTitle
     );
@@ -36,11 +36,12 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
     //States for style
     const [colour, setColour] = useState(noteColour ?? "#FDE68A"); //default colour
     const [fontStyle, setFont] = useState(noteFontFamily ?? "arial");
+    const [fontSize, setFontSize] = useState(noteFontSize || 14);
 
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("Submitting note with colour:", colour);
-        onSubmit({title, content, tags, color: colour, fontStyle });
+        onSubmit({title, content, tags, color: colour, fontStyle, fontSize });
     };
 
     const textStyle = {
