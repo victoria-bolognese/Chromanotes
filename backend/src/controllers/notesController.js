@@ -199,9 +199,9 @@ export async function exportNote(req, res) {
     // export as text .txt
     if (type === "txt") {
       const textData =
-      `Title: ${note.title}\n\n` +
-      `Content: \n${note.content}\n\n` +
-      `Color: ${note.color}\nFont Style: ${note.fontStyle}\nFont Size: ${note.fontSize}\n` + 
+      `${note.title}\n` +
+      `\n${note.content}\n\n` +
+      // `Color: ${note.color}\nFont Style: ${note.fontStyle}\nFont Size: ${note.fontSize}\n` + 
       `Created: ${note.createdAt}\nUpdated: ${note.updatedAt}`;
 
       res.setHeader("Content-Type", "text/plain");
