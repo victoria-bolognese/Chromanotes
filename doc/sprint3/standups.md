@@ -24,6 +24,6 @@ Blockers: Issues with pushing font files
 
 [2025-11-26] - Sprint 3 Standup #3 - Araz   
 Worked on: Note.js, notesController.js, notesroutes.js & upload.js, added backend to be able to add images to notes   
-Commit to next:  Develop the backend to be able to archive notes
+Commit to next:  Develop the backend to be able to archive notes   
 ETA: 2 days   
 Blockers: None
