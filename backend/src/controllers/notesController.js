@@ -272,8 +272,8 @@ export async function addImageToNote(req, res) {
     res.status(200).json(note);
 
   } catch (error) {
-    console.error("Error adding image:", error);
-    res.status(500).json({ message: "Server error" });
+    console.error("Error in addImageToNote controller", error);
+    res.status(500).json({ message: "Internal server error" });
   }
 }
 
