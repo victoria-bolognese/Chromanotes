@@ -248,3 +248,32 @@ export async function exportNote(req, res) {
     res.status(500).json({ message: "Internal server error"});
   }
 }
+
+export async function addImageToNote(req, res) {
+  try {
+    const { id } = req.params;
+    
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "Invalid note ID" });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({ message: "No image uploaded" });
+    }
+
+    const imageUrl = `/uploads/${req.file.filename}`;
+
+    const note = await Note.findById(id);
+    if (!note) return res.status(404).json({ message: "Note not found" });
+
+    note.images.push(imageUrl);
+    await note.save();
+
+    res.status(200).json(note);
+
+  } catch (error) {
+    console.error("Error adding image:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+}
+

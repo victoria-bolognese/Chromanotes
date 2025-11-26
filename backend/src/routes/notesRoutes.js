@@ -1,4 +1,5 @@
 import express from "express";
+import upload from "../middleware/upload.js";
 import {
   getAllNotes,
   createNote,
@@ -10,6 +11,7 @@ import {
   togglePinNote,
   getAllPinnedNotes,
   exportNote,
+  addImageToNote,
 } from "../controllers/notesController.js";
 
 const router = express.Router();
@@ -24,5 +26,6 @@ router.delete("/:id/tags/:tagId", removeTagFromNote);
 router.patch("/:id/pin", togglePinNote);
 router.get("/pinned", getAllPinnedNotes);
 router.get("/:id/export", exportNote);
+router.post("/:id/images", upload.single("image"), addImageToNote);
 
 export default router;

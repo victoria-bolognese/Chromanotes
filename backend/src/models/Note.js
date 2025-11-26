@@ -36,6 +36,11 @@ const noteSchema = new mongoose.Schema(
       required: false,
       default: 14,
     },
+    images: {
+      type: [String],
+      default: []
+    },
+    
   },
   { timestamps: true }
 );
