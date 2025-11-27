@@ -7,7 +7,7 @@ import { FaTag } from "react-icons/fa";
 import { ArchiveBoxArrowDownIcon } from "@heroicons/react/24/outline";
 
 
-function Sidebar({showPinnedOnly, setShowPinnedOnly, tags, showTagOnly, setShowTagOnly, showEditTagsForm, setShowEditTagsForm}) {
+function Sidebar({showPinnedOnly, setShowPinnedOnly, tags, showTagOnly, setShowTagOnly, showEditTagsForm, setShowEditTagsForm, showArchivedOnly, setShowArchivedOnly}) {
     
     return (
         <div className="bg-gray-100 p-4 w-50 fixed h-full ">
