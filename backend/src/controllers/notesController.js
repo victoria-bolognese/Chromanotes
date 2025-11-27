@@ -5,7 +5,7 @@ import { Readable } from "stream";
 
 export async function getAllNotes(_, res) {
   try {
-    const notes = await Note.find();
+    const notes = await Note.find( {archived: false });
     res.status(200).json(notes);
   } catch (error) {
     console.error("Error in getAllNotes controller", error);
@@ -18,7 +18,17 @@ export async function getAllPinnedNotes(_, res) {
     const notes = await Note.find({ pinned: true });
     res.status(200).json(notes);
   } catch (error) {
-    console.error("Error in getAllNotes controller", error);
+    console.error("Error in getAllPinnedNotes controller", error);
+    res.status(500).send("Internal Server Error");
+  }
+}
+
+export async function getAllArchivedNotes(req, res) {
+  try {
+  const notes = await Note.find({ archived: true });
+  res.status(200).json(notes);
+  } catch (error) {
+    console.error("Error in getAllArchivedNotes controller", error);
     res.status(500).send("Internal Server Error");
   }
 }
@@ -128,6 +138,34 @@ export async function addTagToNote(req, res) {
   }
 }
 
+export async function addImageToNote(req, res) {
+  try {
+    const { id } = req.params;
+    
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "Invalid note ID" });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({ message: "No image uploaded" });
+    }
+
+    const imageUrl = `/uploads/${req.file.filename}`;
+
+    const note = await Note.findById(id);
+    if (!note) return res.status(404).json({ message: "Note not found" });
+
+    note.images.push(imageUrl);
+    await note.save();
+
+    res.status(200).json(note);
+
+  } catch (error) {
+    console.error("Error in addImageToNote controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
+
 export async function removeTagFromNote(req, res) {
   try {
     const { id, tagId } = req.params;
@@ -174,6 +212,30 @@ export async function togglePinNote(req, res) {
     res.status(200).json(updatedNote);
   } catch (error) {
     console.error("Error in togglePinNote controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+export async function toggleArchiveNote(req, res) {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "Invalid note ID"});
+    }
+
+    const note = await Note.findById(id);
+    if (!note) {
+      return res.status(404).json({ message: "Note not found"});
+    }
+
+    note.archived = !note.archived;
+    await note.save();
+
+    res.status(200).json(note);
+
+  } catch (error) {
+    console.error("Error in archive controller", error);
     res.status(500).json({ message: "Internal server error" });
   }
 }
@@ -246,34 +308,6 @@ export async function exportNote(req, res) {
   } catch (error) {
     console.error("Error in exportNote controller", error);
     res.status(500).json({ message: "Internal server error"});
-  }
-}
-
-export async function addImageToNote(req, res) {
-  try {
-    const { id } = req.params;
-    
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ message: "Invalid note ID" });
-    }
-
-    if (!req.file) {
-      return res.status(400).json({ message: "No image uploaded" });
-    }
-
-    const imageUrl = `/uploads/${req.file.filename}`;
-
-    const note = await Note.findById(id);
-    if (!note) return res.status(404).json({ message: "Note not found" });
-
-    note.images.push(imageUrl);
-    await note.save();
-
-    res.status(200).json(note);
-
-  } catch (error) {
-    console.error("Error in addImageToNote controller", error);
-    res.status(500).json({ message: "Internal server error" });
   }
 }
 

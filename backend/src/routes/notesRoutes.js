@@ -12,6 +12,8 @@ import {
   getAllPinnedNotes,
   exportNote,
   addImageToNote,
+  toggleArchiveNote,
+  getAllArchivedNotes,
 } from "../controllers/notesController.js";
 
 const router = express.Router();
@@ -24,7 +26,9 @@ router.get("/tag/:tagId", getNotesByTag);
 router.post("/:id/tags", addTagToNote);
 router.delete("/:id/tags/:tagId", removeTagFromNote);
 router.patch("/:id/pin", togglePinNote);
+router.patch("/:id/archive", toggleArchiveNote);
 router.get("/pinned", getAllPinnedNotes);
+router.get("/archived", getAllArchivedNotes);
 router.get("/:id/export", exportNote);
 router.post("/:id/images", upload.single("image"), addImageToNote);
 
