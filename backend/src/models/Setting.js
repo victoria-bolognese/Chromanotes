@@ -7,3 +7,5 @@ const SettingsSchema = new mongoose.Schema({
     default: "light",
   },
 });
+
+export default SettingsSchema;

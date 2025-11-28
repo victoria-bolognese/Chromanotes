@@ -4,6 +4,11 @@ import mongoose from "mongoose";
 export const getSettings = async (req, res) => {
   try {
     const settings = await Setting.findOne();
+
+    if (!settings) {
+      settings = await Setting.create({});
+    }
+
     res.status(200).json(settings);
   } catch (error) {
     console.error("Error in getSettings controller", error);
@@ -15,10 +20,14 @@ export const updateSettings = async (req, res) => {
   try {
     const { backgroundTheme } = req.body;
 
+    if (!["light", "dark", "pastel"].includes(backgroundTheme)) {
+      return res.status(400).json({ message: "Invalid background theme" });
+    }
+
     const updatedSettings = await Setting.findOneAndUpdate(
       {},
       { backgroundTheme },
-      { new: true }
+      { new: true, upsert: true }
     );
 
     if (!updatedSettings) {
