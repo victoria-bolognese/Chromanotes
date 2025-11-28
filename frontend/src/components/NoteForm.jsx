@@ -21,7 +21,7 @@ const getFontFamily = (fontValue) => {
 // whatever function you want to run when the form is submitted. 
 
 // noteTitle and noteContent are optional. If provided, they will be the initial value of the title and content input fields (say when editing a note)
-function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, allTags, handleBackButton}) {
+function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, noteFontSize, allTags, handleBackButton}) {
     const [title, setTitle] = useState(
         noteTitle === null ? "" : noteTitle
     );
@@ -36,15 +36,17 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
     //States for style
     const [colour, setColour] = useState(noteColour ?? "#FDE68A"); //default colour
     const [fontStyle, setFont] = useState(noteFontFamily ?? "arial");
+    const [fontSize, setFontSize] = useState(noteFontSize || 14);
 
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("Submitting note with colour:", colour);
-        onSubmit({title, content, tags, color: colour, fontStyle });
+        onSubmit({title, content, tags, color: colour, fontStyle, fontSize });
     };
 
     const textStyle = {
-        fontFamily: getFontFamily(fontStyle)
+        fontFamily: getFontFamily(fontStyle),
+        fontSize: fontSize ? `${fontSize}px` : "14px",
     };
 
     const editTag = (tag) => {
@@ -56,17 +58,17 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
     };
     return (
         <div className="min-h-[90vh] flex items-center">
-            <div className="relative md:w-106 mx-auto active:none" style={{backgroundColor: colour}}>
+            <div className="relative mx-auto p-6" style={{backgroundColor: colour}}>
                     <button className="absolute top-2 right-3 text-gray-400 text-2xl font-bold hover:text-black" id="closeModal" onClick={handleBackButton} >
                         &times;
                     </button>
                     <form className="grid mt-6 mb-6" onSubmit={handleSubmit}>
                         <input className="outline-none" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} style={textStyle} />
                         <textarea className="outline-none" id="note-content" rows={5} cols={20} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)} style={textStyle}></textarea>
-                        <StyleControl colour={colour} setColour={setColour} fontStyle={fontStyle} setFont={setFont}/>
+                        <StyleControl colour={colour} setColour={setColour} fontStyle={fontStyle} setFont={setFont} fontSize={fontSize} setFontSize={setFontSize}/>
                         <div className="note-tag-menu top-full left-10 mt-2 mb-10 z-50">
                             {allTags?.map(tag => (
-                                <button key={tag._id} className ={`note-tag-button border-2 ${tags.some(t => t === tag._id) ? 'border-black' : 'border-transparent'} box-border inline-block ps-2 mt-5 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1`} 
+                                <button key={tag._id} type="button" className ={`note-tag-button border-2 ${tags.some(t => t === tag._id) ? 'border-black' : 'border-transparent'} box-border inline-block ps-2 mt-5 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1`} 
                                 onClick= {(e) => {e.preventDefault(); editTag(tag);}}>{tag.name}</button>
                             ))}
                         </div>

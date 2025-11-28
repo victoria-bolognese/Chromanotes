@@ -7,20 +7,25 @@ import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import NoteForm from "../components/NoteForm";
 import EditTagsForm from "../components/EditTagsForm";
-
+import ExportForm from "../components/ExportForm";
 
 function HomePage() {
 
     // States to control whether to show the NoteForm component for adding or editing a note
     const [showAddNoteForm, setShowAddNoteForm] = useState(false);
     const [showEditNoteForm, setShowEditNoteForm] = useState(false);
+    const [showExportForm, setShowExportForm] = useState(false);
 
     // State to hold the current note being edited, null if no note is being edited
     const [noteToEdit, setNoteToEdit] = useState(null);
 
+    // State to hold the note being exported
+    const [noteToExport, setNoteToExport] = useState(null);
+
     // States to control which notes are shown
     const [showPinnedOnly, setShowPinnedOnly] = useState(false);
     const [showTagOnly, setShowTagOnly] = useState(null);
+    const [showArchivedOnly, setShowArchivedOnly] = useState(false);
 
     // State to control the edit tags form 
     const [showEditTagsForm, setShowEditTagsForm] = useState(false);
@@ -71,17 +76,37 @@ function HomePage() {
         const previousNotes = notes;
 
         // Update UI
-        let updatedNotes = previousNotes.map((n) => n._id === note._id ? { ...n, pinned: !n.pinned } : n );
-        updatedNotes = updatedNotes.sort((a,b) => b.pinned - a.pinned);
+
+        if(! note.archived) {
+            let updatedNotes = previousNotes.map((n) => n._id === note._id ? { ...n, pinned: !n.pinned } : n );
+            updatedNotes = updatedNotes.sort((a,b) => b.pinned - a.pinned);
+            setNotes(updatedNotes);
+            console.log(updatedNotes);
+
+            try{
+                await api.patch(`/notes/${note._id}/pin`);
+                toast.success(note.pinned ? "Note unpinned" : "Note pinned");
+            } catch (error) {
+                setNotes(previousNotes);
+                toast.error("Failed to update pin status");
+            }
+        }
+    };
+
+    // Archive / Unarchive notes
+    const handleUpdateArchive = async (note) => {
+        const previousNotes = notes;
+
+        // Update UI
+        let updatedNotes = previousNotes.map((n) => n._id === note._id ? { ...n, archived: !n.archived, pinned: false} : n );
         setNotes(updatedNotes);
-        console.log(updatedNotes);
 
         try{
-            await api.patch(`/notes/${note._id}/pin`);
-            toast.success(note.pinned ? "Note unpinned" : "Note pinned");
+            await api.patch(`/notes/${note._id}/archive`);
+            toast.success(note.archived ? "Note unarchived" : "Note archived");
         } catch (error) {
             setNotes(previousNotes);
-            toast.error("Failed to update pin status");
+            toast.error("Failed to update archive status");
         }
     };
 
@@ -108,6 +133,10 @@ function HomePage() {
         }
         else if (showTagOnly) {
             filteredNotes = notes.filter((note) => note.tags && note.tags.includes(showTagOnly));
+        }else if (showArchivedOnly){
+            filteredNotes = notes.filter((note) => note.archived);
+        } else {
+            filteredNotes = notes.filter((note) => !note.archived);
         }
 
     {/* useEffect(() => {
@@ -178,7 +207,7 @@ function HomePage() {
     };
 
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
-    const handleAddNoteFormSubmit = async ({title, content, tags, color, fontStyle }) => {
+    const handleAddNoteFormSubmit = async ({title, content, tags, color, fontStyle, fontSize }) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
@@ -186,7 +215,7 @@ function HomePage() {
  
         try{ 
             console.log("POST payload:", {title, content, color, fontStyle});
-            const {data: createdNote} = await api.post("/notes", {title, content, color, fontStyle});
+            const {data: createdNote} = await api.post("/notes", {title, content, color, fontStyle, fontSize});
             console.log("Note added successfully, ", createdNote._id);
             
             for (const tag of tags) {
@@ -204,7 +233,7 @@ function HomePage() {
 
     
     // When the Edit Note form is submitted, make a PUT request to edit the note and hide the NoteForm component
-    const handleEditNoteFormSubmit = async ({title, content, tags, color, fontStyle}) => {
+    const handleEditNoteFormSubmit = async ({title, content, tags, color, fontStyle, fontSize}) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
@@ -212,7 +241,7 @@ function HomePage() {
 
         try {
             const oldTags = noteToEdit.tags || [];
-            const { data: updated } = await api.put(`/notes/${noteToEdit._id}`, {title, content, color, fontStyle});
+            const { data: updated } = await api.put(`/notes/${noteToEdit._id}`, {title, content, color, fontStyle, fontSize,});
             console.log("Note edited successfully", updated);
 
             for (const tag of tags) {
@@ -237,7 +266,18 @@ function HomePage() {
         } catch (error) {
           console.error("Error editing note:", error);
       }
-  };
+  };    
+    
+    const handleExportFormSubmit = async(fileType) => {
+        try{
+            setShowExportForm(false);
+            setNoteToExport(null);
+            window.open(`http://localhost:5001/api/notes/${noteToExport._id}/export?type=${fileType}`, "_blank");
+        }
+        catch(error){
+            console.log("Error exporting note", noteToExport, error);
+        }
+    };
 
     // When the Add Note button is clicked, show the NoteForm component
     const handleAddNoteButtonClick = () => {
@@ -251,7 +291,6 @@ function HomePage() {
         console.log("Edit Note button clicked");
         setShowEditNoteForm(true);
         setShowAddNoteForm(false);
-
         setNoteToEdit(note);
     };
 
@@ -263,31 +302,36 @@ function HomePage() {
         setShowEditTagsForm(false);
     };
 
+    const handleExport = (note) => {
+        console.log("Export Note button clicked for note: " + note._id);
+        setNoteToExport(note);
+        setShowExportForm(true);
+    }
     return (
         <div>
             <Header onAddNote={handleAddNoteButtonClick} />
             <Sidebar showPinnedOnly={showPinnedOnly} setShowPinnedOnly={setShowPinnedOnly} tags={tags} showTagOnly={showTagOnly} 
-            setShowTagOnly={setShowTagOnly} showEditTagsForm={showEditTagsForm} setShowEditTagsForm={setShowEditTagsForm} />
+            setShowTagOnly={setShowTagOnly} showEditTagsForm={showEditTagsForm} setShowEditTagsForm={setShowEditTagsForm} showArchivedOnly={showArchivedOnly} setShowArchivedOnly={setShowArchivedOnly}/>
 
             {!showAddNoteForm && !showEditNoteForm &&
                 <div>
-                    <NotesList filteredNotes={filteredNotes} loading={loading} handleDelete={handleDelete} handleUpdatePin={handleUpdatePin} setSortOrder={setSortOrder} tags={tags} showPinnedOnly={showPinnedOnly} showTagOnly ={showTagOnly} handleEdit={handleEditNoteButtonClick} />
+                    <NotesList filteredNotes={filteredNotes} loading={loading} handleDelete={handleDelete} handleUpdatePin={handleUpdatePin} handleExport={handleExport} setSortOrder={setSortOrder} tags={tags} showPinnedOnly={showPinnedOnly} showTagOnly ={showTagOnly} handleEdit={handleEditNoteButtonClick} handleUpdateArchive={handleUpdateArchive}/>
                     {showEditTagsForm && <EditTagsForm tags={tags} addTag={addTag} setShowEditTagsForm={setShowEditTagsForm} removeTag={removeTag} />}
-
+                    {showExportForm && <ExportForm note={noteToExport} setShowExportForm={setShowExportForm} handleExportFormSubmit={handleExportFormSubmit}/>}
                 </div>
             }
 
             { /* Show Edit Note form if showEditNoteForm is true */}
             {!showAddNoteForm && showEditNoteForm &&
                 <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} 
-                noteColour={noteToEdit.color} noteTags={noteToEdit.tags}noteFontFamily={noteToEdit.fontStyle} allTags={tags} handleBackButton={handleNoteFormBackButton} />
+                noteColour={noteToEdit.color} noteTags={noteToEdit.tags} noteFontFamily={noteToEdit.fontStyle} noteFontSize={noteToEdit.fontSize} allTags={tags} handleBackButton={handleNoteFormBackButton} />
             }
 
 
 
             {/* If showAddNoteForm is true, show the NoteForm component */}
             {showAddNoteForm && 
-                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} allTags={tags} handleBackButton={handleNoteFormBackButton} />
+                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} noteFontSize={14} allTags={tags} handleBackButton={handleNoteFormBackButton} />
             }
 
         </div>

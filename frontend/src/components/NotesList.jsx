@@ -6,11 +6,24 @@ import { RiPushpinFill } from "react-icons/ri";
 import { MdEdit } from "react-icons/md";
 import { RiUnpinFill } from "react-icons/ri";
 import { FaPlusCircle } from "react-icons/fa";
+import { ArchiveBoxArrowDownIcon } from "@heroicons/react/24/outline";
+import { BiExport } from "react-icons/bi";
 
 
-//Show all notes
-export default function NotesList({filteredNotes, loading, handleDelete, handleUpdatePin, setSortOrder, tags, showPinnedOnly, showTagOnly, handleEdit}){
-
+// Show all notes
+export default function NotesList({
+  filteredNotes,
+  loading,
+  handleDelete,
+  handleUpdatePin,
+  handleExport,
+  setSortOrder,
+  tags,
+  showPinnedOnly,
+  showTagOnly,
+  handleEdit,
+  handleUpdateArchive,
+}) {
     const [searchTerm, setSearchTerm] = useState("");
     
     //Loading
@@ -70,13 +83,14 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                         return fontMap[fontValue] || "Arial, sans-serif";
                     };
                     const fontStyle = {
-                        fontFamily:getFontStyle(note.fontStyle)
+                        fontFamily:getFontStyle(note.fontStyle),
+                        fontSize: note.fontSize ? `${note.fontSize}px` : "14px",
                     };
                     return (
                         <div key={id} className="min-h-30 card shadow relative" style={{backgroundColor: bg}}> 
-                            <div className="card-body flex flex-col justify-between" style={fontStyle}> 
-                                <h3 className="card-title text-base">{note.title}</h3>
-                                <p className="text-sm mb-10 whitespace-pre-wrap break-words">{note.content}</p>
+                            <div className="card-body flex flex-col justify-between"> 
+                                <h3 className="card-title" style={fontStyle}>{note.title}</h3>
+                                <p className="mb-10 whitespace-pre-wrap break-words" style={fontStyle}>{note.content}</p>
 
                                 <div className="absolute bottom-0 flex justify-start mt-4">
                                     {note.tags.map(tag => <div className ="note-tag-button ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> {tags.find(t => t._id === tag)?.name} </div>)}
@@ -101,8 +115,17 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                                     <button className="cursor-pointer mr-2" onClick={() => handleEdit && handleEdit(note)} >
                                         <MdEdit className="w-5 h-5" />
                                     </button>
+                                    <button className="cursor-pointer mr-2" onClick={() => handleUpdateArchive(note)}>
+                                        <ArchiveBoxArrowDownIcon className={`w-5 h-5 ${
+                                            note.archived ? "text-green-600" : "text-gray-500"
+                                        }`}/>
+                                            
+                                    </button>
                                     <button  className="cursor-pointer mr-2" onClick={() => handleDelete(id)}>
                                         <TrashIcon className="w-5 h-5 text-red-600" />
+                                    </button>
+                                    <button className="cursor-pointer mr-2" onClick={() => handleExport(note)}>
+                                        <BiExport className="w-5 h-5"/>
                                     </button>
                                 </div>
                             </div>
