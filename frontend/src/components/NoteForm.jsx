@@ -56,7 +56,7 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
                 return;
             }
             const combined = new Date(`${reminderDate}T${reminderTime}:00`);
-            if (combined <= newDate()){
+            if (combined <= new Date()){
                 alert("Reminder time cannot be in the past.");
                 return ;
             }
