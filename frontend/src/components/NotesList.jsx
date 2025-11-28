@@ -80,7 +80,11 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                             <div className="card-body flex flex-col justify-between"> 
                                 <h3 className="card-title text-base text-black" style={fontStyle}>{note.title}</h3>
                                 <p className="text-sm mb-10 whitespace-pre-wrap break-words text-black" style={fontStyle}>{note.content}</p>
-
+                                <div className="inline-block mb-10">
+                                    {note.images.map((image, index) => (
+                                        <img key={index} src={`http://localhost:5001${image.url}`} alt={`${note.images[index].name}`} className="inline w-30 h-auto m-2 rounded" />
+                                    ))}
+                                </div>
                                 <div className="absolute bottom-0 flex justify-start mt-4">
                                     {note.tags.map(tag => <div className ="note-tag-button ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1 text-black"> {tags.find(t => t._id === tag)?.name} </div>)}
 
