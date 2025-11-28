@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 
 export const getSettings = async (req, res) => {
   try {
-    const settings = await Setting.findOne();
+    let settings = await Setting.findOne();
 
     if (!settings) {
       settings = await Setting.create({});

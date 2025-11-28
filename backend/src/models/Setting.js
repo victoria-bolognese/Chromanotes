@@ -8,4 +8,6 @@ const SettingsSchema = new mongoose.Schema({
   },
 });
 
-export default SettingsSchema;
+const Setting = mongoose.model("Setting", SettingsSchema);
+
+export default Setting;

@@ -78,7 +78,7 @@ function HomePage() {
         setTheme(newTheme);
 
         try{
-            await api.put("settings", { backgroundTheme: newTheme });
+            await api.put("/settings", { backgroundTheme: newTheme });
             toast.success("Theme updated");
         } catch (error) {
             toast.error("Failed to save theme");
@@ -352,7 +352,7 @@ function HomePage() {
         setShowExportForm(true);
     }
     return (
-        <div className={`${getThemeClasses()} min-h-screen`}>
+        <div className={`${getThemeClasses()} min-h-screen w-full`}>
             <Header onAddNote={handleAddNoteButtonClick} currentTheme={theme} />
             <Sidebar showPinnedOnly={showPinnedOnly} setShowPinnedOnly={setShowPinnedOnly} tags={tags} showTagOnly={showTagOnly} 
             setShowTagOnly={setShowTagOnly} showEditTagsForm={showEditTagsForm} setShowEditTagsForm={setShowEditTagsForm} showArchivedOnly={showArchivedOnly} setShowArchivedOnly={setShowArchivedOnly} theme={theme} onThemeChange={handleThemeChange}/>
@@ -367,17 +367,21 @@ function HomePage() {
             }
 
             { /* Show Edit Note form if showEditNoteForm is true */}
-            {!showAddNoteForm && showEditNoteForm &&
-                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} 
-                noteColour={noteToEdit.color} noteTags={noteToEdit.tags} noteFontFamily={noteToEdit.fontStyle} noteFontSize={noteToEdit.fontSize} allTags={tags} handleBackButton={handleNoteFormBackButton} />
-            }
+            <div className="pt-11">
+                {!showAddNoteForm && showEditNoteForm &&
+                    <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} 
+                    noteColour={noteToEdit.color} noteTags={noteToEdit.tags} noteFontFamily={noteToEdit.fontStyle} noteFontSize={noteToEdit.fontSize} allTags={tags} handleBackButton={handleNoteFormBackButton} />
+                }
+            </div>
 
 
 
             {/* If showAddNoteForm is true, show the NoteForm component */}
-            {showAddNoteForm && 
-                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} noteFontSize={14} allTags={tags} handleBackButton={handleNoteFormBackButton} />
-            }
+            <div className="pt-11">
+                {showAddNoteForm && 
+                    <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} noteFontSize={14} allTags={tags} handleBackButton={handleNoteFormBackButton} />
+                }
+            </div>
 
         </div>
     );

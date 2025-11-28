@@ -77,9 +77,9 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                     };
                     return (
                         <div key={id} className="min-h-30 card shadow relative" style={{backgroundColor: bg}}> 
-                            <div className="card-body flex flex-col justify-between" style={fontStyle}> 
-                                <h3 className="card-title text-base text-black">{note.title}</h3>
-                                <p className="text-sm mb-10 whitespace-pre-wrap break-words text-black">{note.content}</p>
+                            <div className="card-body flex flex-col justify-between"> 
+                                <h3 className="card-title text-base text-black" style={fontStyle}>{note.title}</h3>
+                                <p className="text-sm mb-10 whitespace-pre-wrap break-words text-black" style={fontStyle}>{note.content}</p>
 
                                 <div className="absolute bottom-0 flex justify-start mt-4">
                                     {note.tags.map(tag => <div className ="note-tag-button ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1 text-black"> {tags.find(t => t._id === tag)?.name} </div>)}
@@ -102,7 +102,7 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                                         {note.pinned ? <RiPushpinFill className="w-5 h-5 text-yellow-500" /> : <RiUnpinFill className="w-5 h-5 text-gray-400" />}
                                     </button>
                                     <button className="cursor-pointer mr-2" onClick={() => handleEdit && handleEdit(note)} >
-                                        <MdEdit className="w-5 h-5" />
+                                        <MdEdit className="w-5 h-5 text-gray-400" />
                                     </button>
                                     <button className="cursor-pointer mr-2" onClick={() => handleUpdateArchive(note)}>
                                         <ArchiveBoxArrowDownIcon className={`w-5 h-5 ${
@@ -114,7 +114,7 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                                         <TrashIcon className="w-5 h-5 text-red-600" />
                                     </button>
                                     <button className="cursor-pointer mr-2" onClick={() => handleExport(note)}>
-                                        <BiExport className="w-5 h-5"/>
+                                        <BiExport className="w-5 h-5 text-black"/>
                                     </button>
                                 </div>
                             </div>

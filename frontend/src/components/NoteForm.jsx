@@ -63,8 +63,8 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
                         &times;
                     </button>
                     <form className="grid mt-6 mb-6" onSubmit={handleSubmit}>
-                        <input className="outline-none" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} style={textStyle} />
-                        <textarea className="outline-none" id="note-content" rows={5} cols={20} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)} style={textStyle}></textarea>
+                        <input className="outline-none w-full px-3 py-2" id="note-title" type="text" placeholder="Title" value={title} required onChange={(e) => setTitle(e.target.value)} style={textStyle} />
+                        <textarea className="outline-none w-full px-3 py-2" id="note-content" rows={5} cols={20} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)} style={textStyle}></textarea>
                         <StyleControl colour={colour} setColour={setColour} fontStyle={fontStyle} setFont={setFont} fontSize={fontSize} setFontSize={setFontSize}/>
                         <div className="note-tag-menu top-full left-10 mt-2 mb-10 z-50">
                             {allTags?.map(tag => (
