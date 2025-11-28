@@ -12,6 +12,7 @@ import {
   getAllPinnedNotes,
   exportNote,
   addImageToNote,
+  removeImageFromNote,
 } from "../controllers/notesController.js";
 
 const router = express.Router();
@@ -27,5 +28,6 @@ router.patch("/:id/pin", togglePinNote);
 router.get("/pinned", getAllPinnedNotes);
 router.get("/:id/export", exportNote);
 router.post("/:id/images", upload.single("image"), addImageToNote);
+router.delete("/:id/images/:imageID", removeImageFromNote);
 
 export default router;
