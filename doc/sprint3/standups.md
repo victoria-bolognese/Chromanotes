@@ -27,3 +27,9 @@ Worked on: Note.js, notesController.js, notesroutes.js & upload.js, added backen
 Commit to next:  Develop the backend to be able to archive notes   
 ETA: 2 days   
 Blockers: None
+
+[2025-11-28] Sprint 3 Standup #3 - Giuseppe
+Worked on: Note.js, notesController.js, notesRoutes.js, HomePage.jsx, NoteForm.jsx, NotesList.jsx, added frontend to be able to add and delete images to notes, backend to be able to delete images fromm notes
+Commit to next: Bugfixes and documentation
+ETA: 3 days
+Blockers: None
