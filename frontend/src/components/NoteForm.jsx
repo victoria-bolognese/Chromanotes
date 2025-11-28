@@ -65,6 +65,7 @@ function NoteForm({purpose, onSubmit, noteID, noteTitle, noteContent, noteColour
     return (
         <div className="min-h-[90vh] flex items-center">
             <div className="relative pl-5 pr-5 md:w-106 mx-auto active:none" style={{backgroundColor: colour}}>
+            <div className="relative pl-5 pr-5 md:w-106 mx-auto active:none" style={{backgroundColor: colour}}>
                     <button className="absolute top-2 right-3 text-gray-400 text-2xl font-bold hover:text-black" id="closeModal" onClick={handleBackButton} >
                         &times;
                     </button>
@@ -73,7 +74,9 @@ function NoteForm({purpose, onSubmit, noteID, noteTitle, noteContent, noteColour
                         <textarea className="outline-none" id="note-content" rows={5} cols={20} placeholder="Note content" value={content} required onChange={(e) => setContent(e.target.value)} style={textStyle}></textarea>
                         <StyleControl colour={colour} setColour={setColour} fontStyle={fontStyle} setFont={setFont}/>
                         <div className="note-tag-menu top-full mr-2 mt-2 mb-4 z-50">
+                        <div className="note-tag-menu top-full mr-2 mt-2 mb-4 z-50">
                             {allTags?.map(tag => (
+                                <button key={tag._id} className ={`note-tag-button border-2 ${tags.some(t => t === tag._id) ? 'border-black' : 'border-transparent'} box-border inline-block ps-2 mt-5 mb-1 mr-2 bg-blue-200 rounded-full px-2 py-1`} 
                                 <button key={tag._id} className ={`note-tag-button border-2 ${tags.some(t => t === tag._id) ? 'border-black' : 'border-transparent'} box-border inline-block ps-2 mt-5 mb-1 mr-2 bg-blue-200 rounded-full px-2 py-1`} 
                                 onClick= {(e) => {e.preventDefault(); editTag(tag);}}>{tag.name}</button>
                             ))}
