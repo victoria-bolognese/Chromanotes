@@ -182,7 +182,7 @@ function HomePage() {
     };
 
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
-    const handleAddNoteFormSubmit = async ({title, content, tags, color, fontStyle }) => {
+    const handleAddNoteFormSubmit = async ({title, content, tags, color, fontStyle, images}) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
@@ -197,8 +197,22 @@ function HomePage() {
                 await api.post(`/notes/${createdNote._id}/tags`, {tagId: tag});
                 console.log(`Tag ${tag} added to note ${createdNote._id}`);
             }
-            const updatedWithTags = { ...createdNote, tags };
-            setNotes((prev) => [...prev, updatedWithTags]);
+
+            const formData = new FormData();
+            formData.append("image", images);
+
+            const response = await api.post(
+                `/notes/${createdNote._id}/images`,
+                formData,
+                {
+                    headers: {
+                        "Content-Type": "multipart/form-data"
+                    }
+                }
+            );
+            console.log("Image uploaded successfully:", response.data.images[0]);
+            const updated = { ...createdNote, tags};
+            setNotes((prev) => [...prev, updated]);
             setShowAddNoteForm(false);
         } catch (error) {
         console.error("Error adding note:", error);
@@ -208,7 +222,7 @@ function HomePage() {
 
     
     // When the Edit Note form is submitted, make a PUT request to edit the note and hide the NoteForm component
-    const handleEditNoteFormSubmit = async ({title, content, tags, color, fontStyle}) => {
+    const handleEditNoteFormSubmit = async ({title, content, tags, color, fontStyle, images}) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
@@ -298,7 +312,7 @@ function HomePage() {
 
             { /* Show Edit Note form if showEditNoteForm is true */}
             {!showAddNoteForm && showEditNoteForm &&
-                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} 
+                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteID={noteToEdit._id} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} 
                 noteColour={noteToEdit.color} noteTags={noteToEdit.tags}noteFontFamily={noteToEdit.fontStyle} allTags={tags} handleBackButton={handleNoteFormBackButton} />
             }
 

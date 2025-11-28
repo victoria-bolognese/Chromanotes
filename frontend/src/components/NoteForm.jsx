@@ -21,7 +21,7 @@ const getFontFamily = (fontValue) => {
 // whatever function you want to run when the form is submitted. 
 
 // noteTitle and noteContent are optional. If provided, they will be the initial value of the title and content input fields (say when editing a note)
-function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, allTags, handleBackButton}) {
+function NoteForm({purpose, onSubmit, noteID, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, allTags, handleBackButton}) {
     const [title, setTitle] = useState(
         noteTitle === null ? "" : noteTitle
     );
@@ -29,7 +29,9 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
         noteContent === null ? "" : noteContent
     );
 
-    const [selectedFile, setSelectedFile] = useState(null);
+    const [images, setImages] = useState(
+        noteID ? noteID.images : null
+    );
 
     const [tags, setTags] = useState(
         Array.isArray(noteTags) ? noteTags : []
@@ -42,12 +44,12 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("Submitting note with colour:", colour);
-        onSubmit({title, content, tags, color: colour, fontStyle, selectedFile});
+        onSubmit({title, content, tags, color: colour, fontStyle, images});
     };
 
     const handleFileSelect = (e) => {
-        const file = e.target.files[0];
-        setSelectedFile(file);
+        const files = e.target.files[0];
+        setImages(files);
     };
     const textStyle = {
         fontFamily: getFontFamily(fontStyle)
@@ -78,7 +80,7 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
                         </div>
                         <label className="text-center bg-blue-400 inline-block md:w-30 border-2 rounded-full font-medium mt-4 mb-2" htmlFor="note-image">Attach Image</label>
                         <input className="hidden" id="note-image" type="file" accept="image/*" onChange={(e) => handleFileSelect(e)} />
-                        <span> {selectedFile ? selectedFile.name : "No file chosen"}</span>
+                        <span> {images ? images.name : "No files chosen"} </span>
                         <button className="bg-blue-400 mx-auto mt-10 md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
                     </form>
             </div>
