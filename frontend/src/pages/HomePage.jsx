@@ -132,6 +132,8 @@ function HomePage() {
             filteredNotes = notes.filter((note) => note.tags && note.tags.includes(showTagOnly));
         }else if (showArchivedOnly){
             filteredNotes = notes.filter((note) => note.archived);
+        } else {
+            filteredNotes = notes.filter((note) => !note.archived);
         }
 
     {/* useEffect(() => {
