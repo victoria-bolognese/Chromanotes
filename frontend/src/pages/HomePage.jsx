@@ -76,17 +76,20 @@ function HomePage() {
         const previousNotes = notes;
 
         // Update UI
-        let updatedNotes = previousNotes.map((n) => n._id === note._id ? { ...n, pinned: !n.pinned } : n );
-        updatedNotes = updatedNotes.sort((a,b) => b.pinned - a.pinned);
-        setNotes(updatedNotes);
-        console.log(updatedNotes);
 
-        try{
-            await api.patch(`/notes/${note._id}/pin`);
-            toast.success(note.pinned ? "Note unpinned" : "Note pinned");
-        } catch (error) {
-            setNotes(previousNotes);
-            toast.error("Failed to update pin status");
+        if(! note.archived) {
+            let updatedNotes = previousNotes.map((n) => n._id === note._id ? { ...n, pinned: !n.pinned } : n );
+            updatedNotes = updatedNotes.sort((a,b) => b.pinned - a.pinned);
+            setNotes(updatedNotes);
+            console.log(updatedNotes);
+
+            try{
+                await api.patch(`/notes/${note._id}/pin`);
+                toast.success(note.pinned ? "Note unpinned" : "Note pinned");
+            } catch (error) {
+                setNotes(previousNotes);
+                toast.error("Failed to update pin status");
+            }
         }
     };
 
@@ -95,7 +98,7 @@ function HomePage() {
         const previousNotes = notes;
 
         // Update UI
-        let updatedNotes = previousNotes.map((n) => n._id === note._id ? { ...n, archived: !n.archived } : n );
+        let updatedNotes = previousNotes.map((n) => n._id === note._id ? { ...n, archived: !n.archived, pinned: false} : n );
         setNotes(updatedNotes);
 
         try{
