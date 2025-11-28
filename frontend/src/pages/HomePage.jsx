@@ -35,6 +35,10 @@ function HomePage() {
     const [notes, setNotes] = useState([]);
     const [loading, setLoading] = useState(true);
     const [sortOrder, setSortOrder] = useState("modifiedLatest");
+
+    // Theme state to control background theme
+    const [theme, setTheme] = useState("light");
+
     const sortNotes = (notes, sortOrder) => {
     return (notes || []).sort((a, b) => {
             if (b.pinned !== a.pinned) return b.pinned - a.pinned;
@@ -52,6 +56,46 @@ function HomePage() {
                 return 0;
             }
         });
+    };
+
+    //Load theme 
+    useEffect(() => {
+        const fetchSettings = async () => {
+            try {
+                const res = await api.get("/settings");
+                if (res.data?.backgroundTheme) {
+                    setTheme(res.data.backgroundTheme);
+                }
+            } catch (error){
+                toast.error("Failed to load theme");
+            }
+        };
+        fetchSettings();
+    }, []);
+
+    //Handle update theme and save to backend
+    const handleThemeChange = async(newTheme) => {
+        setTheme(newTheme);
+
+        try{
+            await api.put("/settings", { backgroundTheme: newTheme });
+            toast.success("Theme updated");
+        } catch (error) {
+            toast.error("Failed to save theme");
+        }
+    };
+
+    //apply different classes based on theme
+    const getThemeClasses = () => {
+        switch (theme) {
+            case "dark":
+                return "bg-gray-900 text-white";
+            case "pastel":
+                return "pastel-bg";
+            case "light":
+            default:
+                return "bg-gray-50 text-gray-900";
+        }
     };
 
     //Delete note when user clicks delete button
@@ -308,31 +352,36 @@ function HomePage() {
         setShowExportForm(true);
     }
     return (
-        <div>
-            <Header onAddNote={handleAddNoteButtonClick} />
+        <div className={`${getThemeClasses()} min-h-screen w-full`}>
+            <Header onAddNote={handleAddNoteButtonClick} currentTheme={theme} />
             <Sidebar showPinnedOnly={showPinnedOnly} setShowPinnedOnly={setShowPinnedOnly} tags={tags} showTagOnly={showTagOnly} 
-            setShowTagOnly={setShowTagOnly} showEditTagsForm={showEditTagsForm} setShowEditTagsForm={setShowEditTagsForm} showArchivedOnly={showArchivedOnly} setShowArchivedOnly={setShowArchivedOnly}/>
+            setShowTagOnly={setShowTagOnly} showEditTagsForm={showEditTagsForm} setShowEditTagsForm={setShowEditTagsForm} showArchivedOnly={showArchivedOnly} setShowArchivedOnly={setShowArchivedOnly} theme={theme} onThemeChange={handleThemeChange}/>
 
             {!showAddNoteForm && !showEditNoteForm &&
-                <div>
-                    <NotesList filteredNotes={filteredNotes} loading={loading} handleDelete={handleDelete} handleUpdatePin={handleUpdatePin} handleExport={handleExport} setSortOrder={setSortOrder} tags={tags} showPinnedOnly={showPinnedOnly} showTagOnly ={showTagOnly} handleEdit={handleEditNoteButtonClick} handleUpdateArchive={handleUpdateArchive}/>
-                    {showEditTagsForm && <EditTagsForm tags={tags} addTag={addTag} setShowEditTagsForm={setShowEditTagsForm} removeTag={removeTag} />}
+                <div className="pt-11">
+                    <NotesList filteredNotes={filteredNotes} loading={loading} handleDelete={handleDelete} handleUpdatePin={handleUpdatePin} handleExport={handleExport} setSortOrder={setSortOrder} tags={tags} showPinnedOnly={showPinnedOnly} showTagOnly ={showTagOnly} handleEdit={handleEditNoteButtonClick} handleUpdateArchive={handleUpdateArchive} theme={theme}/>
+                    {showEditTagsForm && <EditTagsForm tags={tags} addTag={addTag} setShowEditTagsForm={setShowEditTagsForm} removeTag={removeTag} theme={theme} />}
                     {showExportForm && <ExportForm note={noteToExport} setShowExportForm={setShowExportForm} handleExportFormSubmit={handleExportFormSubmit}/>}
+
                 </div>
             }
 
             { /* Show Edit Note form if showEditNoteForm is true */}
-            {!showAddNoteForm && showEditNoteForm &&
-                <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} 
-                noteColour={noteToEdit.color} noteTags={noteToEdit.tags} noteFontFamily={noteToEdit.fontStyle} noteFontSize={noteToEdit.fontSize} allTags={tags} handleBackButton={handleNoteFormBackButton} />
-            }
+            <div className="pt-11">
+                {!showAddNoteForm && showEditNoteForm &&
+                    <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} 
+                    noteColour={noteToEdit.color} noteTags={noteToEdit.tags} noteFontFamily={noteToEdit.fontStyle} noteFontSize={noteToEdit.fontSize} allTags={tags} handleBackButton={handleNoteFormBackButton} />
+                }
+            </div>
 
 
 
             {/* If showAddNoteForm is true, show the NoteForm component */}
-            {showAddNoteForm && 
-                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} noteFontSize={14} allTags={tags} handleBackButton={handleNoteFormBackButton} />
-            }
+            <div className="pt-11">
+                {showAddNoteForm && 
+                    <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} noteFontSize={14} allTags={tags} handleBackButton={handleNoteFormBackButton} />
+                }
+            </div>
 
         </div>
     );
