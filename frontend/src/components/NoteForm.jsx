@@ -21,7 +21,7 @@ const getFontFamily = (fontValue) => {
 // whatever function you want to run when the form is submitted. 
 
 // noteTitle and noteContent are optional. If provided, they will be the initial value of the title and content input fields (say when editing a note)
-function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, noteFontSize, allTags, handleBackButton}) {
+function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, noteFontSize, noteReminderAt, allTags, handleBackButton}) {
     const [title, setTitle] = useState(
         noteTitle === null ? "" : noteTitle
     );
@@ -38,10 +38,32 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
     const [fontStyle, setFont] = useState(noteFontFamily ?? "arial");
     const [fontSize, setFontSize] = useState(noteFontSize || 14);
 
+    //state for reminder & notifications
+    const [reminderEnabled, setReminderEnabled] = useState(!!noteReminderAt);
+    const initialReminderDate = noteReminderAt ? new Date(noteReminderAt).toISOString().slice(0,10) : "";  //YYYY-MM-DD format
+    const initialReminderTime = noteReminderAt ? new Date(noteReminderAt).toISOString().slice(11, 16) : ""; //HH:MM 24-hour time format
+
+    const [reminderDate, setReminderDate] = useState(initialReminderDate);
+    const [reminderTime, setReminderTime] = useState(initialReminderTime);
+
     const handleSubmit = (e) => {
         e.preventDefault();
+
+        let reminderAt = null;
+        if (reminderEnabled){
+            if (!reminderDate || !reminderTime){
+                alert("Please select both a date and time");
+                return;
+            }
+            const combined = new Date(`${reminderDate}T${reminderTime}:00`);
+            if (combined <= newDate()){
+                alert("Reminder time cannot be in the past.");
+                return ;
+            }
+            reminderAt = combined.toISOString();
+        }
         console.log("Submitting note with colour:", colour);
-        onSubmit({title, content, tags, color: colour, fontStyle, fontSize });
+        onSubmit({title, content, tags, color: colour, fontStyle, fontSize, reminderAt });
     };
 
     const textStyle = {
@@ -71,6 +93,26 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
                                 <button key={tag._id} type="button" className ={`note-tag-button border-2 ${tags.some(t => t === tag._id) ? 'border-black' : 'border-transparent'} box-border inline-block ps-2 mt-5 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1`} 
                                 onClick= {(e) => {e.preventDefault(); editTag(tag);}}>{tag.name}</button>
                             ))}
+                        </div>
+                        {/* Reminder Control*/}
+                        <div className="mt-4 px-4 mb-8">
+                            <label className="flex items-center gap-2 mb-2">
+                                <input type="checkbox" checked={reminderEnabled} onChange={(e) => setReminderEnabled(e.target.checked)} />
+                                <span className="text-sm font-medium text-black">Set reminder</span>
+                            </label>
+
+                            {reminderEnabled && (
+                                <div className="flex flex-wrap gap-3">
+                                    <div>
+                                        <p className="text-xs mb-1 text-black">Date</p>
+                                        <input type="date" className="border rounded px-2 py-1 text-sm" value={reminderDate} onChange={(e) => setReminderDate(e.target.value)}/>
+                                    </div>
+                                    <div>
+                                        <p className="text-xs mb-1 text-black">Time</p>
+                                        <input type="time" className="border rounded px-2 py-1 text-sm" value={reminderTime} onChange={(e) => setReminderTime(e.target.value)}/>
+                                    </div>
+                                </div>
+                            )}
                         </div>
                         <button className="bg-blue-400 mx-auto md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
                     </form>

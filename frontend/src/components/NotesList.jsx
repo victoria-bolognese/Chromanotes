@@ -8,6 +8,8 @@ import { RiUnpinFill } from "react-icons/ri";
 import { FaPlusCircle } from "react-icons/fa";
 import { ArchiveBoxArrowDownIcon } from "@heroicons/react/24/outline";
 import { BiExport } from "react-icons/bi";
+import { MdNotificationsActive } from "react-icons/md";
+
 
 
 // Show all notes
@@ -88,7 +90,10 @@ export default function NotesList({
                     };
                     return (
                         <div key={id} className="min-h-30 card shadow relative" style={{backgroundColor: bg}}> 
+                            {/*reminder icon*/}
+                            {note.reminderAt && new Date(note.reminderAt) > new Date() && (<MdNotificationsActive className="w-5 h-5 text-blue-200 absolute top-2 right-2" title="Reminder set"/>)}
                             <div className="card-body flex flex-col justify-between"> 
+
                                 <h3 className="card-title" style={fontStyle}>{note.title}</h3>
                                 <p className="mb-10 whitespace-pre-wrap break-words" style={fontStyle}>{note.content}</p>
 
