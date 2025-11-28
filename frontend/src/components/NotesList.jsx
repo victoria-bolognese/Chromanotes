@@ -6,10 +6,12 @@ import { RiPushpinFill } from "react-icons/ri";
 import { MdEdit } from "react-icons/md";
 import { RiUnpinFill } from "react-icons/ri";
 import { FaPlusCircle } from "react-icons/fa";
+import { ArchiveBoxArrowDownIcon } from "@heroicons/react/24/outline";
+import { BiExport } from "react-icons/bi";
 
 
 //Show all notes
-export default function NotesList({filteredNotes, loading, handleDelete, handleUpdatePin, setSortOrder, tags, showPinnedOnly, showTagOnly, handleEdit, theme}){
+export default function NotesList({filteredNotes, loading, handleDelete, handleUpdatePin, handleExport, setSortOrder, tags, showPinnedOnly, showTagOnly, handleEdit, handleUpdateArchive, theme}){
 
     const [searchTerm, setSearchTerm] = useState("");
     
@@ -70,7 +72,8 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                         return fontMap[fontValue] || "Arial, sans-serif";
                     };
                     const fontStyle = {
-                        fontFamily:getFontStyle(note.fontStyle)
+                        fontFamily:getFontStyle(note.fontStyle),
+                        fontSize: note.fontSize ? `${note.fontSize}px` : "14px",
                     };
                     return (
                         <div key={id} className="min-h-30 card shadow relative" style={{backgroundColor: bg}}> 
@@ -101,8 +104,17 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                                     <button className="cursor-pointer mr-2" onClick={() => handleEdit && handleEdit(note)} >
                                         <MdEdit className="w-5 h-5" />
                                     </button>
+                                    <button className="cursor-pointer mr-2" onClick={() => handleUpdateArchive(note)}>
+                                        <ArchiveBoxArrowDownIcon className={`w-5 h-5 ${
+                                            note.archived ? "text-green-600" : "text-gray-500"
+                                        }`}/>
+                                            
+                                    </button>
                                     <button  className="cursor-pointer mr-2" onClick={() => handleDelete(id)}>
                                         <TrashIcon className="w-5 h-5 text-red-600" />
+                                    </button>
+                                    <button className="cursor-pointer mr-2" onClick={() => handleExport(note)}>
+                                        <BiExport className="w-5 h-5"/>
                                     </button>
                                 </div>
                             </div>
