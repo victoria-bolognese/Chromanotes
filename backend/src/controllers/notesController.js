@@ -13,7 +13,7 @@ const __dirname = dirname(__filename);
 
 export async function getAllNotes(_, res) {
   try {
-    const notes = await Note.find();
+    const notes = await Note.find( {archived: false });
     res.status(200).json(notes);
   } catch (error) {
     console.error("Error in getAllNotes controller", error);
@@ -26,15 +26,25 @@ export async function getAllPinnedNotes(_, res) {
     const notes = await Note.find({ pinned: true });
     res.status(200).json(notes);
   } catch (error) {
-    console.error("Error in getAllNotes controller", error);
+    console.error("Error in getAllPinnedNotes controller", error);
+    res.status(500).send("Internal Server Error");
+  }
+}
+
+export async function getAllArchivedNotes(req, res) {
+  try {
+  const notes = await Note.find({ archived: true });
+  res.status(200).json(notes);
+  } catch (error) {
+    console.error("Error in getAllArchivedNotes controller", error);
     res.status(500).send("Internal Server Error");
   }
 }
 
 export async function createNote(req, res) {
     try {
-    const { title, content, color, fontStyle} = req.body;
-    const note = new Note({title, content, color, fontStyle});
+    const { title, content, color, fontStyle, fontSize} = req.body;
+    const note = new Note({title, content, color, fontStyle, fontSize,});
     const saved = await note.save();
     console.log("Saved note:", saved);
         const savedNote = await note.save();
@@ -182,6 +192,30 @@ export async function togglePinNote(req, res) {
     res.status(200).json(updatedNote);
   } catch (error) {
     console.error("Error in togglePinNote controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+export async function toggleArchiveNote(req, res) {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "Invalid note ID"});
+    }
+
+    const note = await Note.findById(id);
+    if (!note) {
+      return res.status(404).json({ message: "Note not found"});
+    }
+
+    note.archived = !note.archived;
+    await note.save();
+
+    res.status(200).json(note);
+
+  } catch (error) {
+    console.error("Error in archive controller", error);
     res.status(500).json({ message: "Internal server error" });
   }
 }

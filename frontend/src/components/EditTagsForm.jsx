@@ -4,7 +4,7 @@ import { TrashIcon } from "@heroicons/react/24/solid";
 
 // Modal to add or remove tags
 
-function EditTagsForm({tags, addTag, setShowEditTagsForm, removeTag }) {
+function EditTagsForm({tags, addTag, setShowEditTagsForm, removeTag, theme }) {
     const [tagToEdit, setTagToEdit] = useState("");
     const [editing, setEditing] = useState(false);
     const [tagName, setTagName] = useState("");
@@ -15,9 +15,16 @@ function EditTagsForm({tags, addTag, setShowEditTagsForm, removeTag }) {
         addTag({name: tagName});
     };
 
+    const themeStyles = {
+    light: "bg-white text-gray-900",
+    dark: "bg-gray-800 text-white",
+    pastel: "bg-pink-100 text-gray-900",
+  };
+
+
     return (
     <div className="fixed inset-0 bg-black/10 flex items-center justify-center z-50 " id="myModal">
-        <div className="bg-white w-4/5 max-w-lg p-6 rounded shadow-lg relative">
+        <div className={`w-4/5 max-w-lg p-6 rounded shadow-lg relative ${themeStyles[theme]}`}>
             <button className="absolute top-2 right-3 text-gray-400 text-2xl font-bold hover:text-black" id="closeModal" onClick={() => setShowEditTagsForm(false)}>
                 &times;
             </button>
@@ -26,7 +33,7 @@ function EditTagsForm({tags, addTag, setShowEditTagsForm, removeTag }) {
             {tags.map((tag) =>
                 <div key={tag._id} className="block">
                     <button> <TrashIcon className="w-5 h-5 text-red-600" onClick={() => removeTag(tag._id)}/> </button>
-                    <div className ="note-tag-button inline-block ps-2 mt-2 mb-1 ml-2 mr-2 bg-green-200 rounded-full px-2 py-1"> {tag.name} </div>
+                    <div className ="note-tag-button inline-block ps-2 mt-2 mb-1 ml-2 mr-2 bg-green-200 rounded-full px-2 py-1 text-black"> {tag.name} </div>
                 </div> )}
                 <div className ="block mt-5">
                     <form onSubmit={handleSubmit}>

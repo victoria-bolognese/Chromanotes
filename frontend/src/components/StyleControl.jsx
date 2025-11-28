@@ -21,7 +21,28 @@ const FONTS = [
   { value: "brush", label: "Brush Script", fontFamily: "'Brush Script MT', cursive" }
 ];
 
-export default function StyleControl({colour, setColour, fontStyle, setFont}){
+export default function StyleControl({colour, setColour, fontStyle, setFont, fontSize, setFontSize}){
+    const [localSize, setLocalSize] = useState(fontSize ?? 14);
+
+    useEffect(() => {
+        setLocalSize(fontSize ?? 14);
+    }, [fontSize]);
+
+    const handleFontSizeChange = (e) => {
+        setLocalSize(e.target.value); //for the user to type freely
+    }
+    
+    const handleFontSizeBlur = () => {
+        let value = Number(localSize);
+
+        if (Number.isNaN(value)) value = 14; //default value
+        if (value < 8) value = 8; //min value of 8
+        if (value > 48) value = 48; //max 
+
+        setLocalSize(value);
+        setFontSize(value); //update only after clamping
+    }
+    
     return (
         <div className="space-y-3 mt-4">
             {/* Colour Options */}
@@ -47,6 +68,12 @@ export default function StyleControl({colour, setColour, fontStyle, setFont}){
                         <option key={font.value} value={font.value}>{font.label}</option>
                     ))}
                 </select>
+            </div>
+
+            {/* Font Size Selector */}
+            <div>
+                <p className="text-sm mb-1 font-medium">Font Size (px):</p>
+                <input type="number" value={localSize} onChange={handleFontSizeChange} onBlur={handleFontSizeBlur} className="input input-bordered input-sm w-full max-w-xs"/>
             </div>
         </div>
     );

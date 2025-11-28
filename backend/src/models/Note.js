@@ -43,7 +43,11 @@ const noteSchema = new mongoose.Schema(
       }],
       default: []
     },
-    
+    archived: {
+      type: Boolean,
+      default: false
+    },
+
   },
   { timestamps: true }
 );
