@@ -162,7 +162,7 @@ function HomePage() {
     useEffect(() => {
         socket.on("reminder", (data) =>{
             setReminderNotification({
-                title: data.title || "Reminder", message: data.message || "Alert from a note", reminderTime: data.reminderTime,
+                title: data.title || "Reminder", message: data.message || "Reminder from a note", reminderTime: data.reminderTime,
             });
         });
         return () => {
