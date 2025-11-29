@@ -24,12 +24,12 @@ const noteSchema = new mongoose.Schema(
     color: {
       type: String,
       required: false,
-      default: "#FFFFFF", // Default: white 
+      default: "#FFFFFF", // Default: white
     },
     fontStyle: {
       type: String,
-      required: false, 
-      default: "Arial", 
+      required: false,
+      default: "Arial",
     },
     fontSize: {
       type: Number,
@@ -38,13 +38,20 @@ const noteSchema = new mongoose.Schema(
     },
     images: {
       type: [String],
-      default: []
+      default: [],
     },
     archived: {
       type: Boolean,
-      default: false
+      default: false,
     },
-
+    reminderTime: {
+      type: Date,
+      required: false,
+    },
+    reminderSent: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );
