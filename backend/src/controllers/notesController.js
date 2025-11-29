@@ -50,7 +50,7 @@ export async function createNote(req, res) {
     const saved = await note.save();
     console.log("Saved note:", saved);
 
-    res.status(201).json(savedNote);
+    res.status(201).json(saved);
   } catch (error) {
     console.error("Error in createNote controller", error);
     res.status(500).json({ message: "Internal server error" });
