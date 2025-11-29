@@ -8,6 +8,8 @@ import { RiUnpinFill } from "react-icons/ri";
 import { FaPlusCircle } from "react-icons/fa";
 import { ArchiveBoxArrowDownIcon } from "@heroicons/react/24/outline";
 import { BiExport } from "react-icons/bi";
+import { MdNotificationsActive } from "react-icons/md";
+
 
 import NoteImageView from "./NoteImageView.jsx";
 
@@ -80,9 +82,11 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                     return (
 
                         <div key={id} className="min-h-30 card shadow relative" style={{backgroundColor: bg}}> 
+                            {/*reminder icon*/}
+                            {note.reminderTime && new Date(note.reminderTime) > new Date() && (<MdNotificationsActive className="w-5 h-5 text-blue-500 absolute top-2 right-2" title="Reminder set"/>)}
                             <div className="card-body flex flex-col justify-between"> 
-                                <h3 className="card-title text-base text-black" style={fontStyle}>{note.title}</h3>
-                                <p className="text-sm mb-10 whitespace-pre-wrap break-words text-black" style={fontStyle}>{note.content}</p>
+                                <h3 className="card-title text-base text-black wrap-break-word font-bold" style={fontStyle}>{note.title}</h3>
+                                <p className="mb-10 whitespace-pre-wrap wrap-break-word text-black" style={fontStyle}>{note.content}</p>
                                 <div className="inline-block mb-10">
                                     {note.images.map((image, index) => (
                                         <button className="cursor-pointer" onClick={() => {setNoteImage(image); setShowNoteImageView(true);}}>
