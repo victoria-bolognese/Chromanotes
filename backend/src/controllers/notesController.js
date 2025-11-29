@@ -2,6 +2,14 @@ import Note from "../models/Note.js";
 import mongoose from "mongoose";
 import PDFDocument from "pdfkit";
 import { Readable } from "stream";
+import path from "path";
+import fs from "fs";
+import { fileURLToPath } from "url";
+import { dirname} from "path";
+import crypto from "crypto";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 export async function getAllNotes(_, res) {
   try {
@@ -157,33 +165,6 @@ export async function addTagToNote(req, res) {
   }
 }
 
-export async function addImageToNote(req, res) {
-  try {
-    const { id } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ message: "Invalid note ID" });
-    }
-
-    if (!req.file) {
-      return res.status(400).json({ message: "No image uploaded" });
-    }
-
-    const imageUrl = `/uploads/${req.file.filename}`;
-
-    const note = await Note.findById(id);
-    if (!note) return res.status(404).json({ message: "Note not found" });
-
-    note.images.push(imageUrl);
-    await note.save();
-
-    res.status(200).json(note);
-  } catch (error) {
-    console.error("Error in addImageToNote controller", error);
-    res.status(500).json({ message: "Internal server error" });
-  }
-}
-
 export async function removeTagFromNote(req, res) {
   try {
     const { id, tagId } = req.params;
@@ -329,6 +310,73 @@ export async function exportNote(req, res) {
     });
   } catch (error) {
     console.error("Error in exportNote controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+export async function addImageToNote(req, res) {
+  try {
+    const { id } = req.params;
+    
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "Invalid note ID" });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({ message: "No image uploaded" });
+    }
+
+    const imageUrl = `/uploads/${req.file.filename}`;
+
+    const note = await Note.findById(id);
+    if (!note) return res.status(404).json({ message: "Note not found" });
+    
+    const newImage = {
+      url: imageUrl,
+      id: crypto.randomUUID()
+    }
+    note.images.push(newImage);
+    await note.save();
+
+    res.status(200).json(note);
+
+  } catch (error) {
+    console.error("Error in addImageToNote controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+export async function removeImageFromNote(req, res) {
+  try {
+    const { id, imageID } = req.params;
+
+    if(!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "Invalid note ID" });
+    }
+
+    const note = await Note.findById(id);
+    if (!note) {
+      return res.status(404).json({ message: "Note not found" });
+    }
+
+    const imageObj = note.images.find(img => img.id === imageID);
+    if (!imageObj) return res.status(404).json({ message: "Image not found" });
+
+    // Build safe path relative to src folder
+    const uploadsDir = path.join(__dirname, "../uploads");
+    const filePath = path.join(uploadsDir, path.basename(imageObj.url));
+
+    // Delete file
+    fs.unlink(filePath, err => {
+      if (err) console.error("Failed to delete file:", err);
+    });
+
+    note.images = note.images.filter(image => image.id !== imageID);
+    await note.save();
+  
+    res.json(note);
+  } catch (error) {
+    console.error("Error in removeImageFromNote controller", error);
     res.status(500).json({ message: "Internal server error" });
   }
 }

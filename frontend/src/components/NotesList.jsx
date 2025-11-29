@@ -11,12 +11,14 @@ import { BiExport } from "react-icons/bi";
 import { MdNotificationsActive } from "react-icons/md";
 
 
+import NoteImageView from "./NoteImageView.jsx";
 
 //Show all notes
 export default function NotesList({filteredNotes, loading, handleDelete, handleUpdatePin, handleExport, setSortOrder, tags, showPinnedOnly, showTagOnly, handleEdit, handleUpdateArchive, theme}){
 
     const [searchTerm, setSearchTerm] = useState("");
-    
+    const [showNoteImageView, setShowNoteImageView] = useState(false);
+    const [noteImage, setNoteImage] = useState(null);
     //Loading
     if (loading){
         return <div className="text-center py-10">Loading notes...</div>;
@@ -78,13 +80,20 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                         fontSize: note.fontSize ? `${note.fontSize}px` : "14px",
                     };
                     return (
+
                         <div key={id} className="min-h-30 card shadow relative" style={{backgroundColor: bg}}> 
                             {/*reminder icon*/}
                             {note.reminderTime && new Date(note.reminderTime) > new Date() && (<MdNotificationsActive className="w-5 h-5 text-blue-500 absolute top-2 right-2" title="Reminder set"/>)}
                             <div className="card-body flex flex-col justify-between"> 
                                 <h3 className="card-title text-base text-black wrap-break-word font-bold" style={fontStyle}>{note.title}</h3>
                                 <p className="mb-10 whitespace-pre-wrap wrap-break-word text-black" style={fontStyle}>{note.content}</p>
-
+                                <div className="inline-block mb-10">
+                                    {note.images.map((image, index) => (
+                                        <button className="cursor-pointer" onClick={() => {setNoteImage(image); setShowNoteImageView(true);}}>
+                                            <img key={index} src={`http://localhost:5001${image.url}`} alt={`${note.images[index].name}`} className="inline w-30 h-auto m-2 rounded" />
+                                        </button>
+                                    ))}
+                                </div>
                                 <div className="absolute bottom-0 flex justify-start mt-4">
                                     {note.tags.map(tag => <div className ="note-tag-button ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1 text-black"> {tags.find(t => t._id === tag)?.name} </div>)}
 
@@ -125,6 +134,7 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                         </div>
                 ); })}
             </div>
+            {showNoteImageView && <NoteImageView image={noteImage} setNoteImageView={setShowNoteImageView} theme={theme} />}
         </div>
     );
 }

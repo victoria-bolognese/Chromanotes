@@ -37,8 +37,11 @@ const noteSchema = new mongoose.Schema(
       default: 14,
     },
     images: {
-      type: [String],
-      default: [],
+      type: [{
+        url: String,
+        id: String
+      }],
+      default: []
     },
     archived: {
       type: Boolean,

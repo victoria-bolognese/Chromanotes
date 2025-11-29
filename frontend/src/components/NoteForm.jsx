@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import StyleControl from "../components/StyleControl";
+
+import { TrashIcon } from "@heroicons/react/24/solid";
 
 const getFontFamily = (fontValue) => {
         const fontMap = {
@@ -21,7 +23,7 @@ const getFontFamily = (fontValue) => {
 // whatever function you want to run when the form is submitted. 
 
 // noteTitle and noteContent are optional. If provided, they will be the initial value of the title and content input fields (say when editing a note)
-function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, noteFontSize, noteReminderTime, allTags, handleBackButton}) {
+function NoteForm({purpose, onSubmit, note, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, noteFontSize, noteReminderTime, allTags, handleBackButton}) {
     const [title, setTitle] = useState(
         noteTitle === null ? "" : noteTitle
     );
@@ -29,6 +31,20 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
         noteContent === null ? "" : noteContent
     );
 
+    const [images, setImages] = useState(
+        note ? note.images : []
+    );
+
+    const [previews, setPreviews] = useState(
+        note && note.images ? note.images.map(img => `http://localhost:5001${img.url}`) : []
+    );
+
+    useEffect(() => {
+        return () => previews.forEach(url => URL.revokeObjectURL(url));
+    }, []); 
+
+    console.log("Initial images:", note);
+    console.log("Previews" , previews);
     const [tags, setTags] = useState(
         Array.isArray(noteTags) ? noteTags : []
     );
@@ -60,9 +76,25 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
             reminderTime = combined.toISOString();
         }
         console.log("Submitting note with colour:", colour);
-        onSubmit({title, content, tags, color: colour, fontStyle, fontSize, reminderTime });
+        onSubmit({title, content, tags, color: colour, fontStyle, fontSize, reminderTime, images});
     };
 
+    const handleFileSelect = (e) => {
+        const files = e.target.files[0];
+        if(files) {
+            setPreviews(prev => [...prev, URL.createObjectURL(files)]);
+        }
+        setImages([... images, files]);
+    };
+
+    const handleFileDelete = (index, e) => {
+        e.preventDefault();
+        setImages(prev => prev.filter((_, i) => i !== index));
+        setPreviews(prev => {
+            URL.revokeObjectURL(prev[index]);
+            return prev.filter((_, i) => i !== index);
+        });
+    };
     const textStyle = {
         fontFamily: getFontFamily(fontStyle),
         fontSize: fontSize ? `${fontSize}px` : "14px",
@@ -91,6 +123,25 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
                                 onClick= {(e) => {e.preventDefault(); editTag(tag);}}>{tag.name}</button>
                             ))}
                         </div>
+
+                        <label className="text-center bg-blue-400 inline-block md:w-30 border-2 rounded-full font-medium mt-4 mb-2" htmlFor="note-image">Attach Image</label>
+                        <input className="hidden" id="note-image" type="file" accept="image/*" onChange={(e) => handleFileSelect(e)} />
+                        <span>   {images && images.length > 0 ? (
+                            images.map((image, index) => (
+                            <div className="inline-block me-2" key={index}>
+                                <img
+                                className="w-30 h-auto"
+                                src={
+                                    previews[index]
+                                }
+                                alt={typeof images[index] === "string" ? images[index] : images[index].name}
+                                />
+                                <button className="cursor-pointer" onClick={(e) => handleFileDelete(index, e)}> <TrashIcon className="w-5 h-5" /> </button>
+                            </div>
+                        ))
+                        ) : (
+                            "No files chosen"
+                        )} </span>
                         {/* Reminder Control*/}
                         <div className="mt-4 px-4 mb-8">
                             <label className="flex items-center gap-2 mb-2">
@@ -111,7 +162,7 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
                                 </div>
                             )}
                         </div>
-                        <button className="bg-blue-400 mx-auto md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
+                        <button className="bg-blue-400 mx-auto mt-10 md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
                     </form>
             </div>
         </div>

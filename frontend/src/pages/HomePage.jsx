@@ -267,7 +267,7 @@ function HomePage() {
     };
 
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
-    const handleAddNoteFormSubmit = async ({title, content, tags, color, fontStyle, fontSize, reminderTime }) => {
+    const handleAddNoteFormSubmit = async ({title, content, tags, color, fontStyle, fontSize, reminderTime, images}) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
@@ -282,8 +282,26 @@ function HomePage() {
                 await api.post(`/notes/${createdNote._id}/tags`, {tagId: tag});
                 console.log(`Tag ${tag} added to note ${createdNote._id}`);
             }
-            const updatedWithTags = { ...createdNote, tags };
-            setNotes((prev) => [...prev, updatedWithTags]);
+
+            let newImages = [];
+            for(let i = 0; i < images.length; i++) {
+                const formData = new FormData();
+                formData.append("image", images[i]);
+
+                const response = await api.post(
+                    `/notes/${createdNote._id}/images`,
+                    formData,
+                    {
+                        headers: {
+                            "Content-Type": "multipart/form-data"
+                        }
+                    }
+                );
+                newImages.push(response.data.images[i]);
+            }
+
+            const updated = { ...createdNote, tags, images: newImages};
+            setNotes((prev) => [...prev, updated]);
             setShowAddNoteForm(false);
         } catch (error) {
         console.error("Error adding note:", error);
@@ -293,7 +311,7 @@ function HomePage() {
 
     
     // When the Edit Note form is submitted, make a PUT request to edit the note and hide the NoteForm component
-    const handleEditNoteFormSubmit = async ({title, content, tags, color, fontStyle, fontSize, reminderTime}) => {
+    const handleEditNoteFormSubmit = async ({title, content, tags, color, fontStyle, fontSize, reminderTime, images}) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
@@ -319,7 +337,53 @@ function HomePage() {
                     console.log(`Tag ${oldTag} removed from note ${updated._id}`);
                 }
             }
-            const updatedWithTags = { ...updated, tags };
+
+            const oldImages = noteToEdit.images || [];
+            let newImages = [];
+
+
+
+            for(let i = 0; i < images.length; i++) {
+                if(!oldImages.includes(images[i])) {
+                    const formData = new FormData();
+                    formData.append("image", images[i]);
+
+                    const response = await api.post(
+                        `/notes/${updated._id}/images`,
+                        formData,
+                        {
+                            headers: {
+                                "Content-Type": "multipart/form-data"
+                            }
+                        }
+                    );
+                    newImages.push(response.data.images[response.data.images.length - 1]);
+                }
+            }
+
+            console.log("Old images", oldImages);
+            console.log("Images after edit", images);
+            console.log("New images", newImages);
+
+            for(let i = 0; i < oldImages.length; i++) {
+                if(!images.includes(oldImages[i])) {
+                    const response = await api.delete(`/notes/${updated._id}/images/${oldImages[i].id}`);
+                    console.log(`Image ${oldImages[i]} removed from note ${updated._id}`);
+                }
+            }
+            let i = 0;
+            const finalImages = images.map(img => {
+                if (img instanceof File) {
+                    // Find the uploaded version in newImages by matching the id
+                    return newImages[i++];
+                } else {
+                    // Existing image: keep as-is
+                    return img;
+                }
+            }).filter(Boolean); // remove undefined just in case
+
+            console.log("Final images to be set on note:", finalImages);
+            const updatedWithTags = { ...updated, tags, images: finalImages };
             setNotes((prev) => prev.map((note) => (note._id === updated._id ? updatedWithTags : note)));
             setShowEditNoteForm(false);
             setNoteToEdit(null);
@@ -385,7 +449,7 @@ function HomePage() {
             { /* Show Edit Note form if showEditNoteForm is true */}
             <div className="pt-11">
                 {!showAddNoteForm && showEditNoteForm &&
-                    <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} 
+                    <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} note={noteToEdit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} 
                     noteColour={noteToEdit.color} noteTags={noteToEdit.tags} noteFontFamily={noteToEdit.fontStyle} noteFontSize={noteToEdit.fontSize} noteReminderTime={noteToEdit.reminderTime} allTags={tags} handleBackButton={handleNoteFormBackButton} />
                 }
             </div>

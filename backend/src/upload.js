@@ -9,6 +9,7 @@ const storage = multer.diskStorage({
   filename: (req, file, cb) => {
     const uniqueName = Date.now() + "-" + Math.round(Math.random() * 1E9);
     cb(null, uniqueName + path.extname(file.originalname));
+        console.log("Saving file as:", path.join("uploads", uniqueName));
   }
 });
 
