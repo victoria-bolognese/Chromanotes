@@ -21,7 +21,7 @@ const getFontFamily = (fontValue) => {
 // whatever function you want to run when the form is submitted. 
 
 // noteTitle and noteContent are optional. If provided, they will be the initial value of the title and content input fields (say when editing a note)
-function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, noteFontSize, noteReminderAt, allTags, handleBackButton}) {
+function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTags, noteFontFamily, noteFontSize, noteReminderTime, allTags, handleBackButton}) {
     const [title, setTitle] = useState(
         noteTitle === null ? "" : noteTitle
     );
@@ -39,31 +39,28 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
     const [fontSize, setFontSize] = useState(noteFontSize || 14);
 
     //state for reminder & notifications
-    const [reminderEnabled, setReminderEnabled] = useState(!!noteReminderAt);
-    const initialReminderDate = noteReminderAt ? new Date(noteReminderAt).toISOString().slice(0,10) : "";  //YYYY-MM-DD format
-    const initialReminderTime = noteReminderAt ? new Date(noteReminderAt).toISOString().slice(11, 16) : ""; //HH:MM 24-hour time format
-
-    const [reminderDate, setReminderDate] = useState(initialReminderDate);
-    const [reminderTime, setReminderTime] = useState(initialReminderTime);
-
+    const [reminderEnabled, setReminderEnabled] = useState(!!noteReminderTime);
+    const [reminderDate, setReminderDate] = useState( noteReminderTime ? new Date(noteReminderTime).toISOString().slice(0, 10) : "");
+    const [reminderTimeInput, setReminderTimeInput] = useState(noteReminderTime ? new Date(noteReminderTime).toISOString().slice(11, 16) : "");
+    
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        let reminderAt = null;
+        let reminderTime = null;
         if (reminderEnabled){
-            if (!reminderDate || !reminderTime){
+            if (!reminderDate || !reminderTimeInput){
                 alert("Please select both a date and time");
                 return;
             }
-            const combined = new Date(`${reminderDate}T${reminderTime}:00`);
+            const combined = new Date(`${reminderDate}T${reminderTimeInput}:00`);
             if (combined <= new Date()){
                 alert("Reminder time cannot be in the past.");
                 return ;
             }
-            reminderAt = combined.toISOString();
+            reminderTime = combined.toISOString();
         }
         console.log("Submitting note with colour:", colour);
-        onSubmit({title, content, tags, color: colour, fontStyle, fontSize, reminderAt });
+        onSubmit({title, content, tags, color: colour, fontStyle, fontSize, reminderTime });
     };
 
     const textStyle = {
@@ -109,7 +106,7 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
                                     </div>
                                     <div>
                                         <p className="text-xs mb-1 text-black">Time</p>
-                                        <input type="time" className="border rounded px-2 py-1 text-sm" value={reminderTime} onChange={(e) => setReminderTime(e.target.value)}/>
+                                        <input type="time" className="border rounded px-2 py-1 text-sm" value={reminderTimeInput} onChange={(e) => setReminderTimeInput(e.target.value)}/>
                                     </div>
                                 </div>
                             )}

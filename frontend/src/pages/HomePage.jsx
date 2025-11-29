@@ -8,6 +8,7 @@ import Header from "../components/Header";
 import NoteForm from "../components/NoteForm";
 import EditTagsForm from "../components/EditTagsForm";
 import ExportForm from "../components/ExportForm";
+import socket from "../lib/socket";
 
 function HomePage() {
 
@@ -31,6 +32,9 @@ function HomePage() {
     const [showEditTagsForm, setShowEditTagsForm] = useState(false);
 
     const [tags, setTags] = useState([]);
+
+    //reminder popup
+    const [reminderNotification, setReminderNotification] = useState(null);
     
     const [notes, setNotes] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -109,6 +113,18 @@ function HomePage() {
             toast.error("Failed to update archive status");
         }
     };
+    
+    //reminder notification
+    useEffect(() => {
+        socket.on("reminder", (data) =>{
+            setReminderNotification({
+                title: data.title || "Reminder", message: data.message || "Alert from a note", reminderTime: data.reminderTime,
+            });
+        });
+        return () => {
+            socket.off("reminder");
+        };
+}, []);
 
     //Load notes
     useEffect(() => {
@@ -207,7 +223,7 @@ function HomePage() {
     };
 
     // When the NoteForm is submitted, make a POST request to add the new note and hide the NoteForm component
-    const handleAddNoteFormSubmit = async ({title, content, tags, color, fontStyle, fontSize, reminderAt }) => {
+    const handleAddNoteFormSubmit = async ({title, content, tags, color, fontStyle, fontSize, reminderTime }) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
@@ -215,7 +231,7 @@ function HomePage() {
  
         try{ 
             console.log("POST payload:", {title, content, color, fontStyle});
-            const {data: createdNote} = await api.post("/notes", {title, content, color, fontStyle, fontSize, reminderAt});
+            const {data: createdNote} = await api.post("/notes", {title, content, color, fontStyle, fontSize, reminderTime});
             console.log("Note added successfully, ", createdNote._id);
             
             for (const tag of tags) {
@@ -233,7 +249,7 @@ function HomePage() {
 
     
     // When the Edit Note form is submitted, make a PUT request to edit the note and hide the NoteForm component
-    const handleEditNoteFormSubmit = async ({title, content, tags, color, fontStyle, fontSize, reminderAt}) => {
+    const handleEditNoteFormSubmit = async ({title, content, tags, color, fontStyle, fontSize, reminderTime}) => {
         if(!title || !content) {
             alert("Please fill in both title and content");
             return;
@@ -241,7 +257,7 @@ function HomePage() {
 
         try {
             const oldTags = noteToEdit.tags || [];
-            const { data: updated } = await api.put(`/notes/${noteToEdit._id}`, {title, content, color, fontStyle, fontSize, reminderAt});
+            const { data: updated } = await api.put(`/notes/${noteToEdit._id}`, {title, content, color, fontStyle, fontSize, reminderTime});
             console.log("Note edited successfully", updated);
 
             for (const tag of tags) {
@@ -324,15 +340,39 @@ function HomePage() {
             { /* Show Edit Note form if showEditNoteForm is true */}
             {!showAddNoteForm && showEditNoteForm &&
                 <NoteForm purpose={"Edit"} onSubmit={handleEditNoteFormSubmit} noteTitle={noteToEdit.title} noteContent={noteToEdit.content} 
-                noteColour={noteToEdit.color} noteTags={noteToEdit.tags} noteFontFamily={noteToEdit.fontStyle} noteFontSize={noteToEdit.fontSize} noteReminderAt={noteToEdit.reminderAt} allTags={tags} handleBackButton={handleNoteFormBackButton} />
+                noteColour={noteToEdit.color} noteTags={noteToEdit.tags} noteFontFamily={noteToEdit.fontStyle} noteFontSize={noteToEdit.fontSize} noteReminderTime={noteToEdit.reminderTime} allTags={tags} handleBackButton={handleNoteFormBackButton} />
             }
 
 
 
             {/* If showAddNoteForm is true, show the NoteForm component */}
             {showAddNoteForm && 
-                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} noteFontSize={14} allTags={tags} handleBackButton={handleNoteFormBackButton} />
+                <NoteForm purpose={"Add"} onSubmit={handleAddNoteFormSubmit} noteTitle={null} noteContent={null} noteFontSize={14} noteReminderTime={null} allTags={tags} handleBackButton={handleNoteFormBackButton} />
             }
+
+
+
+{/* Reminder notification */}
+            {reminderNotification && (
+                <div className="fixed bottom-4 right-4 z-50 max-w-sm">
+                    <div className="bg-blue-500 text-white px-4 py-3 rounded-2xl shadow-xl">
+            <div className="flex justify-between items-start gap-3">
+                <div>
+                    <p className="text-[10px] uppercase tracking-wide opacity-80">Reminder</p>
+                    <p className="font-semibold text-sm">{reminderNotification.title}</p>
+                    {reminderNotification.reminderTime && (
+                        <p className="text-xs mt-1 opacity-85">Due{" "}{new Date(reminderNotification.reminderTime).toLocaleString()}</p>
+                    )}
+                    {reminderNotification.message && (
+                    <p className="text-xs mt-1">{reminderNotification.message}</p>
+                    )}
+                </div>
+            <button className="ml-2 text-xs opacity-80 hover:opacity-100" onClick={() => setReminderNotification(null)}>✕</button>
+            </div>
+        </div>
+        </div>
+        )}
+
 
         </div>
     );

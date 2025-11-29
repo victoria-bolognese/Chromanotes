@@ -91,11 +91,11 @@ export default function NotesList({
                     return (
                         <div key={id} className="min-h-30 card shadow relative" style={{backgroundColor: bg}}> 
                             {/*reminder icon*/}
-                            {note.reminderAt && new Date(note.reminderAt) > new Date() && (<MdNotificationsActive className="w-5 h-5 text-blue-200 absolute top-2 right-2" title="Reminder set"/>)}
+                            {note.reminderTime && new Date(note.reminderTime) > new Date() && (<MdNotificationsActive className="w-5 h-5 text-blue-200 absolute top-2 right-2" title="Reminder set"/>)}
                             <div className="card-body flex flex-col justify-between"> 
 
                                 <h3 className="card-title" style={fontStyle}>{note.title}</h3>
-                                <p className="mb-10 whitespace-pre-wrap break-words" style={fontStyle}>{note.content}</p>
+                                <p className="mb-10 whitespace-pre-wrap wrap-break-word" style={fontStyle}>{note.content}</p>
 
                                 <div className="absolute bottom-0 flex justify-start mt-4">
                                     {note.tags.map(tag => <div className ="note-tag-button ps-2 mb-1 ml-2 mr-2 bg-blue-200 rounded-full px-2 py-1"> {tags.find(t => t._id === tag)?.name} </div>)}
