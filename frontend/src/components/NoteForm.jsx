@@ -40,8 +40,8 @@ function NoteForm({purpose, onSubmit, noteTitle, noteContent, noteColour, noteTa
 
     //state for reminder & notifications
     const [reminderEnabled, setReminderEnabled] = useState(!!noteReminderTime);
-    const [reminderDate, setReminderDate] = useState( noteReminderTime ? new Date(noteReminderTime).toISOString().slice(0, 10) : "");
-    const [reminderTimeInput, setReminderTimeInput] = useState(noteReminderTime ? new Date(noteReminderTime).toISOString().slice(11, 16) : "");
+    const [reminderDate, setReminderDate] = useState( noteReminderTime ? new Date(noteReminderTime).toLocaleDateString("en-CA") : "");
+    const [reminderTimeInput, setReminderTimeInput] = useState(noteReminderTime ? new Date(noteReminderTime).toLocaleTimeString("en-CA", {hour: "2-digit", minute: "2-digit", hour12: false,}) : "");
     
     const handleSubmit = (e) => {
         e.preventDefault();
