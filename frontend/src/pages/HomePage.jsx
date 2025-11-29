@@ -441,7 +441,7 @@ function HomePage() {
                 <div className="pt-11">
                     <NotesList filteredNotes={filteredNotes} loading={loading} handleDelete={handleDelete} handleUpdatePin={handleUpdatePin} handleExport={handleExport} setSortOrder={setSortOrder} tags={tags} showPinnedOnly={showPinnedOnly} showTagOnly ={showTagOnly} handleEdit={handleEditNoteButtonClick} handleUpdateArchive={handleUpdateArchive} theme={theme}/>
                     {showEditTagsForm && <EditTagsForm tags={tags} addTag={addTag} setShowEditTagsForm={setShowEditTagsForm} removeTag={removeTag} theme={theme} />}
-                    {showExportForm && <ExportForm note={noteToExport} setShowExportForm={setShowExportForm} handleExportFormSubmit={handleExportFormSubmit}/>}
+                    {showExportForm && <ExportForm note={noteToExport} setShowExportForm={setShowExportForm} handleExportFormSubmit={handleExportFormSubmit} theme={theme}/>}
 
                 </div>
             }

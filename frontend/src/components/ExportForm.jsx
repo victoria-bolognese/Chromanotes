@@ -3,12 +3,17 @@ import React, {useState} from "react";
 
 // Modal to add or remove tags
 
-function ExportForm({note, setShowExportForm, handleExportFormSubmit}) {
-
+function ExportForm({note, setShowExportForm, handleExportFormSubmit, theme}) {
+    //styles 
+    const themeStyles = {
+    light: "bg-white text-gray-900",
+    dark: "bg-gray-800 text-white",
+    pastel: "bg-pink-100 text-gray-900",
+  };
 
     return (
     <div className="fixed inset-0 bg-black/10 flex items-center justify-center z-50 " id="myModal">
-        <div className="bg-white w-4/5 max-w-lg p-6 rounded shadow-lg relative">
+        <div className={`w-4/5 max-w-lg p-6 rounded shadow-lg relative ${themeStyles[theme]}`}>
             <button className="cursor-pointer absolute top-2 right-3 text-gray-400 text-2xl font-bold hover:text-black" id="closeModal" onClick={() => setShowExportForm(false)}>
                 &times;
             </button>
