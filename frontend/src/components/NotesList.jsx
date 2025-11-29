@@ -9,12 +9,14 @@ import { FaPlusCircle } from "react-icons/fa";
 import { ArchiveBoxArrowDownIcon } from "@heroicons/react/24/outline";
 import { BiExport } from "react-icons/bi";
 
+import NoteImageView from "./NoteImageView.jsx";
 
 //Show all notes
 export default function NotesList({filteredNotes, loading, handleDelete, handleUpdatePin, handleExport, setSortOrder, tags, showPinnedOnly, showTagOnly, handleEdit, handleUpdateArchive, theme}){
 
     const [searchTerm, setSearchTerm] = useState("");
-    
+    const [showNoteImageView, setShowNoteImageView] = useState(false);
+    const [noteImage, setNoteImage] = useState(null);
     //Loading
     if (loading){
         return <div className="text-center py-10">Loading notes...</div>;
@@ -76,13 +78,16 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                         fontSize: note.fontSize ? `${note.fontSize}px` : "14px",
                     };
                     return (
+
                         <div key={id} className="min-h-30 card shadow relative" style={{backgroundColor: bg}}> 
                             <div className="card-body flex flex-col justify-between"> 
                                 <h3 className="card-title text-base text-black" style={fontStyle}>{note.title}</h3>
                                 <p className="text-sm mb-10 whitespace-pre-wrap break-words text-black" style={fontStyle}>{note.content}</p>
                                 <div className="inline-block mb-10">
                                     {note.images.map((image, index) => (
-                                        <img key={index} src={`http://localhost:5001${image.url}`} alt={`${note.images[index].name}`} className="inline w-30 h-auto m-2 rounded" />
+                                        <button className="cursor-pointer" onClick={() => {setNoteImage(image); setShowNoteImageView(true);}}>
+                                            <img key={index} src={`http://localhost:5001${image.url}`} alt={`${note.images[index].name}`} className="inline w-30 h-auto m-2 rounded" />
+                                        </button>
                                     ))}
                                 </div>
                                 <div className="absolute bottom-0 flex justify-start mt-4">
@@ -125,6 +130,7 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                         </div>
                 ); })}
             </div>
+            {showNoteImageView && <NoteImageView image={noteImage} setNoteImageView={setShowNoteImageView} theme={theme} />}
         </div>
     );
 }
