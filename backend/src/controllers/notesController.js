@@ -5,7 +5,7 @@ import { Readable } from "stream";
 
 export async function getAllNotes(_, res) {
   try {
-    const notes = await Note.find( {archived: false });
+    const notes = await Note.find({ archived: false });
     res.status(200).json(notes);
   } catch (error) {
     console.error("Error in getAllNotes controller", error);
@@ -25,8 +25,8 @@ export async function getAllPinnedNotes(_, res) {
 
 export async function getAllArchivedNotes(req, res) {
   try {
-  const notes = await Note.find({ archived: true });
-  res.status(200).json(notes);
+    const notes = await Note.find({ archived: true });
+    res.status(200).json(notes);
   } catch (error) {
     console.error("Error in getAllArchivedNotes controller", error);
     res.status(500).send("Internal Server Error");
@@ -34,18 +34,28 @@ export async function getAllArchivedNotes(req, res) {
 }
 
 export async function createNote(req, res) {
-    try {
-    const { title, content, color, fontStyle, fontSize} = req.body;
-    const note = new Note({title, content, color, fontStyle, fontSize,});
+  try {
+    const { title, content, color, fontStyle, fontSize, reminderTime } =
+      req.body;
+    const note = new Note({
+      title,
+      content,
+      color,
+      fontStyle,
+      fontSize,
+      reminderTime,
+      reminderSent: false,
+    });
+
     const saved = await note.save();
     console.log("Saved note:", saved);
-        const savedNote = await note.save();
-        res.status(201).json(savedNote);
-      } catch (error) {
-        console.error("Error in createNote controller", error);
-        res.status(500).json({ message: "Internal server error" });
-      }
+
+    res.status(201).json(savedNote);
+  } catch (error) {
+    console.error("Error in createNote controller", error);
+    res.status(500).json({ message: "Internal server error" });
   }
+}
 
 export async function deleteNote(req, res) {
   try {
@@ -71,10 +81,19 @@ export async function deleteNote(req, res) {
 
 export async function updateNote(req, res) {
   try {
-    const { title, content, color, fontStyle, fontSize } = req.body;
+    const { title, content, color, fontStyle, fontSize, reminderTime } =
+      req.body;
     const updatedNote = await Note.findByIdAndUpdate(
       req.params.id,
-      { title, content, color, fontStyle, fontSize },
+      {
+        title,
+        content,
+        color,
+        fontStyle,
+        fontSize,
+        reminderTime,
+        reminderSent: false,
+      },
       {
         new: true,
       }
@@ -110,9 +129,9 @@ export async function getNotesByTag(req, res) {
 
 export async function addTagToNote(req, res) {
   try {
-    const {id} = req.params;
+    const { id } = req.params;
     const { tagId } = req.body;
-        console.log("noteId:", id, "tagId:", tagId); // 🔍 check values
+    console.log("noteId:", id, "tagId:", tagId); // 🔍 check values
 
     if (
       !mongoose.Types.ObjectId.isValid(id) ||
@@ -141,7 +160,7 @@ export async function addTagToNote(req, res) {
 export async function addImageToNote(req, res) {
   try {
     const { id } = req.params;
-    
+
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ message: "Invalid note ID" });
     }
@@ -159,7 +178,6 @@ export async function addImageToNote(req, res) {
     await note.save();
 
     res.status(200).json(note);
-
   } catch (error) {
     console.error("Error in addImageToNote controller", error);
     res.status(500).json({ message: "Internal server error" });
@@ -221,19 +239,18 @@ export async function toggleArchiveNote(req, res) {
     const { id } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ message: "Invalid note ID"});
+      return res.status(400).json({ message: "Invalid note ID" });
     }
 
     const note = await Note.findById(id);
     if (!note) {
-      return res.status(404).json({ message: "Note not found"});
+      return res.status(404).json({ message: "Note not found" });
     }
 
     note.archived = !note.archived;
     await note.save();
 
     res.status(200).json(note);
-
   } catch (error) {
     console.error("Error in archive controller", error);
     res.status(500).json({ message: "Internal server error" });
@@ -246,28 +263,31 @@ export async function exportNote(req, res) {
     const { type } = req.query; // "pdf" or "txt"
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ message: "Invalid note ID"});
+      return res.status(400).json({ message: "Invalid note ID" });
     }
 
     const note = await Note.findById(id);
     if (!note) {
-      return res.status(404).json({ message: "Note not found"});
+      return res.status(404).json({ message: "Note not found" });
     }
 
     if (note.images && note.images.length > 0) {
-    // logic to embed them into the PDF
+      // logic to embed them into the PDF
     }
 
     // export as text .txt
     if (type === "txt") {
       const textData =
-      `${note.title}\n` +
-      `\n${note.content}\n\n` +
-      // `Color: ${note.color}\nFont Style: ${note.fontStyle}\nFont Size: ${note.fontSize}\n` + 
-      `Created: ${note.createdAt}\nUpdated: ${note.updatedAt}`;
+        `${note.title}\n` +
+        `\n${note.content}\n\n` +
+        // `Color: ${note.color}\nFont Style: ${note.fontStyle}\nFont Size: ${note.fontSize}\n` +
+        `Created: ${note.createdAt}\nUpdated: ${note.updatedAt}`;
 
       res.setHeader("Content-Type", "text/plain");
-      res.setHeader("Content-Disposition", `attachment; filename="${note.title}.txt"`);
+      res.setHeader(
+        "Content-Disposition",
+        `attachment; filename="${note.title}.txt"`
+      );
       return res.send(textData);
     }
 
@@ -276,11 +296,14 @@ export async function exportNote(req, res) {
       const doc = new PDFDocument();
 
       res.setHeader("Content-Type", "application/pdf");
-      res.setHeader("Content-Disposition", `attachment; filename="${note.title}.pdf"`);
+      res.setHeader(
+        "Content-Disposition",
+        `attachment; filename="${note.title}.pdf"`
+      );
 
       doc.pipe(res);
-      
-      doc.fontSize(20).text(note.title, {underline: true});
+
+      doc.fontSize(20).text(note.title, { underline: true });
       doc.moveDown();
 
       doc.fontSize(12).text(`Color: ${note.color}`);
@@ -302,12 +325,10 @@ export async function exportNote(req, res) {
 
     // if type is missing
     return res.status(400).json({
-      message: "Missing export type. Use ?type=pdf or ?type=txt"
+      message: "Missing export type. Use ?type=pdf or ?type=txt",
     });
-
   } catch (error) {
     console.error("Error in exportNote controller", error);
-    res.status(500).json({ message: "Internal server error"});
+    res.status(500).json({ message: "Internal server error" });
   }
 }
-

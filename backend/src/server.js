@@ -7,7 +7,6 @@ import { Server } from "socket.io";
 import notesRoutes from "./routes/notesRoutes.js";
 import tagsRoutes from "./routes/tagsRoutes.js";
 import { connectDB } from "./config/db.js";
-import "./schedulers/reminderScheduler.js";
 
 dotenv.config();
 
