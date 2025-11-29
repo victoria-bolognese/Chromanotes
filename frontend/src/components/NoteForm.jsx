@@ -123,6 +123,25 @@ function NoteForm({purpose, onSubmit, note, noteTitle, noteContent, noteColour, 
                                 onClick= {(e) => {e.preventDefault(); editTag(tag);}}>{tag.name}</button>
                             ))}
                         </div>
+
+                        <label className="text-center bg-blue-400 inline-block md:w-30 border-2 rounded-full font-medium mt-4 mb-2" htmlFor="note-image">Attach Image</label>
+                        <input className="hidden" id="note-image" type="file" accept="image/*" onChange={(e) => handleFileSelect(e)} />
+                        <span>   {images && images.length > 0 ? (
+                            images.map((image, index) => (
+                            <div className="inline-block me-2" key={index}>
+                                <img
+                                className="w-30 h-auto"
+                                src={
+                                    previews[index]
+                                }
+                                alt={typeof images[index] === "string" ? images[index] : images[index].name}
+                                />
+                                <button className="cursor-pointer" onClick={(e) => handleFileDelete(index, e)}> <TrashIcon className="w-5 h-5" /> </button>
+                            </div>
+                        ))
+                        ) : (
+                            "No files chosen"
+                        )} </span>
                         {/* Reminder Control*/}
                         <div className="mt-4 px-4 mb-8">
                             <label className="flex items-center gap-2 mb-2">
@@ -143,24 +162,6 @@ function NoteForm({purpose, onSubmit, note, noteTitle, noteContent, noteColour, 
                                 </div>
                             )}
                         </div>
-                        <label className="text-center bg-blue-400 inline-block md:w-30 border-2 rounded-full font-medium mt-4 mb-2" htmlFor="note-image">Attach Image</label>
-                        <input className="hidden" id="note-image" type="file" accept="image/*" onChange={(e) => handleFileSelect(e)} />
-                        <span>   {images && images.length > 0 ? (
-                            images.map((image, index) => (
-                            <div className="inline-block me-2" key={index}>
-                                <img
-                                className="w-30 h-auto"
-                                src={
-                                    previews[index]
-                                }
-                                alt={typeof images[index] === "string" ? images[index] : images[index].name}
-                                />
-                                <button className="cursor-pointer" onClick={(e) => handleFileDelete(index, e)}> <TrashIcon className="w-5 h-5" /> </button>
-                            </div>
-                        ))
-                        ) : (
-                            "No files chosen"
-                        )} </span>
                         <button className="bg-blue-400 mx-auto mt-10 md:w-30 border-2 rounded-full"  type="submit">{purpose} Note</button>
                     </form>
             </div>
