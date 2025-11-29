@@ -7,6 +7,7 @@ import { Server } from "socket.io";
 import notesRoutes from "./routes/notesRoutes.js";
 import tagsRoutes from "./routes/tagsRoutes.js";
 import { connectDB } from "./config/db.js";
+import "./schedulers/reminderScheduler.js";
 
 dotenv.config();
 
@@ -21,7 +22,7 @@ export const io = new Server(server, {
 });
 
 io.on("connection", (socket) => {
-  console.log("Client connected: " + socket.id);
+  console.log("Client connected:", socket.id);
 });
 
 // middleware
