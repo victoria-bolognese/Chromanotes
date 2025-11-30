@@ -33,3 +33,9 @@ Worked on: Note.js, notesController.js, notesRoutes.js, HomePage.jsx, NoteForm.j
 Commit to next: Bugfixes and documentation
 ETA: 3 days
 Blockers: None
+
+[2025-11-30] - Sprint 3 Standup #4 - Araz   
+Worked on: notesController.js, fixed some bugs for deleteNote & exportNote methods   
+Commit to next:  Finish documentations & other documents for sprint3     
+ETA: 1 day   
+Blockers: None
