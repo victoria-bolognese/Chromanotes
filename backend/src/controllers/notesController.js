@@ -271,9 +271,27 @@ export async function exportNote(req, res) {
       return res.status(404).json({ message: "Note not found" });
     }
 
-    if (note.images && note.images.length > 0) {
-      // logic to embed them into the PDF
+
+    // font map (ttf/otf files)
+    const fontMap = {
+      "arial": "Arial.ttf",
+      "brush": "Brush Script.ttf",
+      "comic": "Comic Sans MS.ttf",
+      "courier": "Courier New.ttf",
+      "garamond": "EBGaramond.otf",
+      "georgia": "Georgia.ttf",
+      "impact": "Impact.ttf",
+      "times": "Times New Roman.ttf",
+      "trebuchet": "Trebuchet MS.ttf",
+      "verdana": "Verdana.ttf"
     }
+
+    // fallback font 
+    const defaultFont = "Arial.ttf";
+
+    // selected font 
+    const selectedFontFile = fontMap[note.fontStyle] || defaultFont;
+    const fontPath = path.join(__dirname, "../../fonts", selectedFontFile);
 
     // export as text .txt
     if (type === "txt") {
@@ -302,12 +320,22 @@ export async function exportNote(req, res) {
 
       doc.pipe(res);
 
+      // load font 
+      if (fs.existsSync(fontPath)) {
+        doc.registerFont("custom", fontPath);
+        doc.font("custom");
+      } else {
+        console.warn("Font not found, using default:", defaultFont);
+      }
+
       // title
-      doc.fontSize(20).text(note.title, { underline: true });
+      doc.fontSize((note.fontSize || 14) + 6).text(note.title, { bold: true});
       doc.moveDown();
 
       // content
-      doc.fontSize(12).text(note.content);
+      doc.fontSize(note.fontSize || 14).text(note.content, {
+        align: "left"
+      });
       doc.moveDown();
 
       // add images
