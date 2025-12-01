@@ -73,19 +73,38 @@ export async function deleteNote(req, res) {
       return res.status(400).json({ message: "Invalid note ID" });
     }
 
-    const deletedNote = await Note.findByIdAndDelete(id);
-    if (!deletedNote) {
+    const note = await Note.findById(id);
+    if (!note) {
       return res.status(404).json({ message: "Note not found" });
     }
 
+    if (note.images && note.images.length > 0) {
+      const uploadsDir = path.join(__dirname, "../uploads");
+
+      note.images.forEach((imageObj) => {
+        const filePath = path.join(uploadsDir, path.basename(imageObj.url));
+
+        fs.unlink(filePath, (err) => {
+          if (err) {
+            console.error("Failed to delete image", filePath, err.message);
+          } else {
+            console.log("Deleted image:", filePath);
+          }
+        });
+      });
+    }
+
+    await Note.findByIdAndDelete(id);
     res
       .status(200)
-      .json({ message: "Note deleted successfully", note: deletedNote });
+      .json({ message: "Note deleted successfully"});
   } catch (error) {
     console.error("Error in deleteNote controller", error);
     res.status(500).json({ message: "Internal server error" });
   }
 }
+
+
 
 export async function updateNote(req, res) {
   try {
@@ -252,16 +271,33 @@ export async function exportNote(req, res) {
       return res.status(404).json({ message: "Note not found" });
     }
 
-    if (note.images && note.images.length > 0) {
-      // logic to embed them into the PDF
+
+    // font map (ttf/otf files)
+    const fontMap = {
+      "arial": "Arial.ttf",
+      "brush": "Brush Script.ttf",
+      "comic": "Comic Sans MS.ttf",
+      "courier": "Courier New.ttf",
+      "garamond": "EBGaramond.otf",
+      "georgia": "Georgia.ttf",
+      "impact": "Impact.ttf",
+      "times": "Times New Roman.ttf",
+      "trebuchet": "Trebuchet MS.ttf",
+      "verdana": "Verdana.ttf"
     }
+
+    // fallback font 
+    const defaultFont = "Arial.ttf";
+
+    // selected font 
+    const selectedFontFile = fontMap[note.fontStyle] || defaultFont;
+    const fontPath = path.join(__dirname, "../../fonts", selectedFontFile);
 
     // export as text .txt
     if (type === "txt") {
       const textData =
         `${note.title}\n` +
         `\n${note.content}\n\n` +
-        // `Color: ${note.color}\nFont Style: ${note.fontStyle}\nFont Size: ${note.fontSize}\n` +
         `Created: ${note.createdAt}\nUpdated: ${note.updatedAt}`;
 
       res.setHeader("Content-Type", "text/plain");
@@ -284,20 +320,43 @@ export async function exportNote(req, res) {
 
       doc.pipe(res);
 
-      doc.fontSize(20).text(note.title, { underline: true });
+      // load font 
+      if (fs.existsSync(fontPath)) {
+        doc.registerFont("custom", fontPath);
+        doc.font("custom");
+      } else {
+        console.warn("Font not found, using default:", defaultFont);
+      }
+
+      // title
+      doc.fontSize((note.fontSize || 14) + 6).text(note.title, { bold: true});
       doc.moveDown();
 
-      doc.fontSize(12).text(`Color: ${note.color}`);
-      doc.text(`Font Style: ${note.fontStyle}`);
-      doc.text(`Font Size: ${note.fontSize}`);
+      // content
+      doc.fontSize(note.fontSize || 14).text(note.content, {
+        align: "left"
+      });
       doc.moveDown();
 
-      doc.fontSize(14).text("Content:");
-      doc.fontSize(12).text(note.content);
-      doc.moveDown();
+      // add images
+      if (note.images && note.images.length > 0) {
+        const uploadsDir = path.join(__dirname, "../uploads");
 
-      doc.fontSize(10).text(`Created: ${note.createdAt}`);
-      doc.text(`Last Modified: ${note.updatedAt}`);
+        for (const image of note.images) {
+          const imgPath = path.join(uploadsDir, path.basename(image.url));
+
+          if (fs.existsSync(imgPath)) {
+            doc.moveDown(1);
+            doc.image(imgPath, {
+              fit: [250, 200],
+              align: "center",
+            });
+            doc.moveDown(2);
+          } else {
+            doc.text(`[Missing Image: ${image.url}]`);
+          }
+        }
+      }
 
       doc.end();
 
