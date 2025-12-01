@@ -11,10 +11,16 @@ ETA: 2 days
 Blockers: None
 
 [2025-11-20] - Sprint 3 Standup #2 - Giuseppe
-Worked on: NotesList.jsx, ExportForm.jsx, HomePage.jsx, added buttons to be able to export notes
-Commit to next: Develop frontend for adding images to notes
-ETA: 5 days
-Blockers: None
+Worked on: NotesList.jsx, ExportForm.jsx, HomePage.jsx, added buttons to be able to export notes  
+Commit to next: Develop frontend for adding images to notes  
+ETA: 5 days  
+Blockers: None  
+
+[2025-11-21] – Sprint 3 Standup #1 – Victoria  
+Worked on: Completing the Archive Notes user story on the frontend. Also began work on font size customization for notes.  
+Commit to next: Fix bugs for the new features (font size input, font size preview, note form display). Also start a new user story.  
+ETA: 5–6 days  
+Blockers: Unable to fully test Archive Notes without the completed backend code.  
 
 [2025-11-24] - Sprint 3 Standup #2 - Araz   
 Worked on: Note.js & notesController.js, fixed a bug for export note feature  
@@ -40,6 +46,12 @@ Commit to next: Work on creating a scheduler to check for the reminderTime of ea
 Estimated time of arrival (ETA): 1  
 Blockers: None  
 
+[2025-11-27] – Sprint 3 Standup #2 – Victoria  
+Worked on: Completing the Background theme user story on the frontend.   
+Commit to next: Merging it with the backend to complete the User Story. Also, starting the notification user story.  
+ETA: 1 day  
+Blockers: None  
+
 [2025-11-28] Sprint 3 Standup #3 - Giuseppe
 Worked on: Note.js, notesController.js, notesRoutes.js, HomePage.jsx, NoteForm.jsx, NotesList.jsx, added frontend to be able to add and delete images to notes, backend to be able to delete images fromm notes
 Commit to next: Bugfixes and documentation
@@ -50,6 +62,12 @@ Blockers: None
 Created a reminderSchedule file to run a function every minute to check if a note is due for a reminder  
 Commit to next: Final sprint has been completed  
 Estimated time of arrival (ETA): N/A  
+Blockers: None  
+
+[2025-11-28] – Sprint 3 Standup #3– Victoria  
+Worked on: Completing the Reminders user story on the frontend. Merged my branch with the backend branch and ensured it worked.  
+Commit to next: Finishing all documentation for Sprint 3  
+ETA: 1 day  
 Blockers: None  
 
 [2025-11-30] - Sprint 3 Standup #4 - Araz   
