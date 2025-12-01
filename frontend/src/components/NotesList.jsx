@@ -79,13 +79,18 @@ export default function NotesList({filteredNotes, loading, handleDelete, handleU
                         fontFamily:getFontStyle(note.fontStyle),
                         fontSize: note.fontSize ? `${note.fontSize}px` : "14px",
                     };
+                    const titleStyle = {
+                        fontFamily: getFontStyle(note.fontStyle),
+                        fontSize: note.fontSize ? `${note.fontSize * 1.3}px` : "14px",
+                    };
+
                     return (
 
                         <div key={id} className="min-h-30 card shadow relative" style={{backgroundColor: bg}}> 
                             {/*reminder icon*/}
                             {note.reminderTime && new Date(note.reminderTime) > new Date() && (<MdNotificationsActive className="w-5 h-5 text-blue-500 absolute top-2 right-2" title="Reminder set"/>)}
                             <div className="card-body flex flex-col justify-between"> 
-                                <h3 className="card-title text-base text-black wrap-break-word font-bold" style={fontStyle}>{note.title}</h3>
+                                <h3 className="card-title text-base text-black wrap-break-word font-bold" style={titleStyle}>{note.title}</h3>
                                 <p className="mb-10 whitespace-pre-wrap wrap-break-word text-black" style={fontStyle}>{note.content}</p>
                                 <div className="inline-block mb-10">
                                     {note.images.map((image, index) => (
